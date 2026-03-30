@@ -1,0 +1,144 @@
+@extends('backend.layouts.master')
+
+@section('meta')
+    <title>Create Staff</title>
+@endsection
+
+@section('content')
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+        <div>
+            <h6 class="fw-semibold mb-0">Add Staff</h6>
+            <p class="text-muted m-0">Create a new staff entry</p>
+        </div>
+        <div>
+            <a href="{{ route('staff.index') }}" class="btn btn-sm btn-outline-secondary">
+                <i class="ri-arrow-left-line"></i> Back to list
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header py-16 px-24 border-0">
+            <h5 class="card-title mb-0">Staff Form</h5>
+        </div>
+
+        <div class="card-body p-24">
+            <form id="staffCreateForm" action="{{ route('staff.store') }}" method="post" enctype="multipart/form-data"
+                novalidate>
+                @csrf
+
+                <div class="row">
+                    {{-- name --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name"
+                            class="form-control radius-8 @error('name') is-invalid @enderror" placeholder="e.g. abc"
+                            value="{{ old('name') }}">
+                        <div class="invalid-feedback d-block name-error"
+                            style="{{ $errors->has('name') ? '' : 'display:none' }}">
+                            {{ $errors->first('name') }}
+                        </div>
+                    </div>
+
+                    {{-- education --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Education <span class="text-danger">*</span></label>
+                        <input type="text" name="education"
+                            class="form-control radius-8 @error('education') is-invalid @enderror"
+                            value="{{ old('education') }}">
+                        <div class="invalid-feedback d-block education-error"
+                            style="{{ $errors->has('education') ? '' : 'display:none' }}">
+                            {{ $errors->first('education') }}
+                        </div>
+                    </div>
+
+                    {{-- designation --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Designation <span class="text-danger">*</span></label>
+                        <input type="text" name="designation"
+                            class="form-control radius-8 @error('designation') is-invalid @enderror"
+                            placeholder="e.g. Senior Instrument Engineer" value="{{ old('designation') }}">
+                        <div class="invalid-feedback d-block designation-error"
+                            style="{{ $errors->has('designation') ? '' : 'display:none' }}">
+                            {{ $errors->first('designation') }}
+                        </div>
+                    </div>
+
+                    {{-- phone --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Phone</label>
+                        <input type="text" name="phone"
+                            class="form-control radius-8 @error('phone') is-invalid @enderror" placeholder="+8801XXXXXXXXX"
+                            value="{{ old('phone') }}">
+                        <div class="invalid-feedback d-block phone-error"
+                            style="{{ $errors->has('phone') ? '' : 'display:none' }}">
+                            {{ $errors->first('phone') }}
+                        </div>
+                    </div>
+
+                    {{-- image --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Image</label>
+                        <input type="file" name="image" id="imageInput"
+                            class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
+                        <div class="invalid-feedback d-block image-error"
+                            style="{{ $errors->has('image') ? '' : 'display:none' }}">
+                            {{ $errors->first('image') }}
+                        </div>
+
+                        <div class="mt-2">
+                            <img id="imagePreview" src="#" alt="preview" class="d-none h-auto rounded"
+                                style="max-height:100px; object-fit:cover;">
+                        </div>
+
+                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items justify-content gap-3 mt-16">
+                    <a href="{{ route('staff.index') }}"
+                        class="btn border border-danger-600 text-danger-600 px-40 py-11 radius-8">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-48 py-12 radius-8" id="submitBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection
+
+@section('script')
+    <script>
+        (function() {
+            // image preview
+            const imageInput = document.getElementById('imageInput');
+            const imagePreview = document.getElementById('imagePreview');
+
+            if (imageInput) {
+                imageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) {
+                        imagePreview.src = '#';
+                        imagePreview.classList.add('d-none');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        imagePreview.src = ev.target.result;
+                        imagePreview.classList.remove('d-none');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // prevent double submit
+            const form = document.getElementById('staffCreateForm');
+            const submitBtn = document.getElementById('submitBtn');
+            if (form && submitBtn) {
+                form.addEventListener('submit', function() {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Saving...';
+                });
+            }
+        })();
+    </script>
+@endsection
