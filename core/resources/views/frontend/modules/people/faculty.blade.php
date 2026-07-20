@@ -112,8 +112,6 @@
 
                                             </div>
                                         </div>
-
-                                        {{-- আপনার style block এখানে রাখুন (একই স্থানে থাকা ঠিক আছে) --}}
                                     </div>
                                 </div>
                             </div>
@@ -512,18 +510,18 @@
 
 
                         <!-- <div class="widget widget_banner  "
-                                data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
-                                data-opacity="8">
-                                <div class="widget-banner text-center">
-                                    <h3 class="title">Need Help? We Are Here <br>To Help You</h3>
-                                    <div class="logo">
-                                        <img src="{{ asset('theme/frontend/assets/img/logo/mme-logo.png') }}" alt="logo">
+                                    data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
+                                    data-opacity="8">
+                                    <div class="widget-banner text-center">
+                                        <h3 class="title">Need Help? We Are Here <br>To Help You</h3>
+                                        <div class="logo">
+                                            <img src="{{ asset('theme/frontend/assets/img/logo/mme-logo.png') }}" alt="logo">
+                                        </div>
+                                        <h4 class="subtitle">You Get Online support</h4>
+                                        <a class="link" href="tel:+880255666000">+880 25566 6000</a>
+                                        <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                                     </div>
-                                    <h4 class="subtitle">You Get Online support</h4>
-                                    <a class="link" href="tel:+880255666000">+880 25566 6000</a>
-                                    <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
-                                </div>
-                            </div> -->
+                                </div> -->
                     </aside>
                 </div>
             </div>
