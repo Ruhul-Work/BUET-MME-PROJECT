@@ -7,7 +7,7 @@
 @section('content')
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
         <div>
-            <h6 class="fw-semibold mb-0">Add Staff</h6>
+            <h6 class="fw-semibold mb-0">Add Officer & Staff</h6>
             <p class="text-muted m-0">Create a new staff entry</p>
         </div>
         <div>
@@ -18,9 +18,9 @@
     </div>
 
     <div class="card">
-        <div class="card-header py-16 px-24 border-0">
+        {{-- <div class="card-header py-16 px-24 border-0">
             <h5 class="card-title mb-0">Staff Form</h5>
-        </div>
+        </div> --}}
 
         <div class="card-body p-24">
             <form id="staffCreateForm" action="{{ route('staff.store') }}" method="post" enctype="multipart/form-data"
@@ -37,6 +37,20 @@
                         <div class="invalid-feedback d-block name-error"
                             style="{{ $errors->has('name') ? '' : 'display:none' }}">
                             {{ $errors->first('name') }}
+                        </div>
+                    </div>
+
+                    {{-- type --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Type <span class="text-danger">*</span></label>
+                        <select name="type" class="form-select radius-8 @error('type') is-invalid @enderror">
+                            <option value="" disabled {{ old('type') ? '' : 'selected' }}>Select type</option>
+                            <option value="officer" {{ old('type') === 'officer' ? 'selected' : '' }}>Officer</option>
+                            <option value="staff" {{ old('type') === 'staff' ? 'selected' : '' }}>Staff</option>
+                        </select>
+                        <div class="invalid-feedback d-block type-error"
+                            style="{{ $errors->has('type') ? '' : 'display:none' }}">
+                            {{ $errors->first('type') }}
                         </div>
                     </div>
 
@@ -91,7 +105,7 @@
                                 style="max-height:100px; object-fit:cover;">
                         </div>
 
-                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
+                        <div class="form-text small">Allowed: jpg, png, jpeg.(size:400x530px) Max size depends on server config (e.g. 4MB).
                         </div>
                     </div>
                 </div>

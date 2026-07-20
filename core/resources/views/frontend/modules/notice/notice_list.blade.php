@@ -51,9 +51,9 @@
                                                     <i class="fas fa-bell notice-icon"></i> {{ $notice->title }}
                                                 </h5>
                                             </div>
-                                            <p class="mb-2 text-muted small">
+                                            <!-- <p class="mb-2 text-muted small">
                                                 {!! \Illuminate\Support\Str::limit($notice->description, 160) !!}
-                                            </p>
+                                            </p> -->
                                             <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">
                                                 View Details <i class="fas fa-arrow-right ms-1"></i>
                                             </a>
@@ -98,7 +98,7 @@
                             </ul>
                         </div>
 
-                        <div class="widget widget_banner  "
+                        <!-- <div class="widget widget_banner  "
                             data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
                             data-opacity="8">
                             <div class="widget-banner text-center">
@@ -113,7 +113,7 @@
                                 <a class="link" href="tel:+880255666000">+880 25566 6000</a>
                                 <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                             </div>
-                        </div>
+                        </div> -->
 
                     </aside>
                 </div>

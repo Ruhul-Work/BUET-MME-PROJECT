@@ -125,7 +125,7 @@
                         </div>
 
 
-                        <div class="widget widget_banner  "
+                        <!-- <div class="widget widget_banner  "
                             data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
                             data-opacity="8">
                             <div class="widget-banner text-center">
@@ -137,7 +137,7 @@
                                 <a class="link" href="tel:+880255666000">+880 25566 6000</a>
                                 <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                             </div>
-                        </div>
+                        </div> -->
                     </aside>
                 </div>
             </div>

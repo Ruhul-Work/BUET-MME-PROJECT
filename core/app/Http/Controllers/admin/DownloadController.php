@@ -44,6 +44,8 @@ class DownloadController extends Controller
 
             $nameCol = '<strong>' . e($download->title) . '</strong>';
 
+            // Fix: handle null category gracefully
+            $categoryName = $download->category ? $download->category->name : '<span class="text-muted fst-italic">Category Deleted</span>';
 
             $actions = '<div class="d-inline-flex justify-content-end gap-1 w-100">
             <a href="#"
@@ -70,7 +72,7 @@ class DownloadController extends Controller
             $data[] = [
                 $download->id,
                 $nameCol,
-                $download->category->name,
+                $categoryName,
                 $download->upload_date,
                 $file_link,
                 $actions,
@@ -125,7 +127,7 @@ class DownloadController extends Controller
 
     public function editModal(Request $request, Download $downloads)
     {
-     
+      
 
         return view('backend.modules.downloads.edit_modal', compact('downloads'));
     }

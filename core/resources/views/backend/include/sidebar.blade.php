@@ -20,278 +20,237 @@
 
             </li>
 
-
-            {{-- branch management module start --}}
-            {{-- @permgroup(['org.branches'])
-                <li class="sidebar-menu-group-title">Branch Management</li>
-                @permgroup(['org.branches'])
-                    @perm('org.branches.index')
-                        <li class=" dropdown ">
-                            <a href="javascript:void(0)">
-                                <i class="ri-store-3-line"></i>
-                                <span>Branch</span>
-                            </a>
-
-                            <ul class="sidebar-submenu">
-
-                                @perm('org.branches.index')
-                                    <li>
-                                        <a class="{{ Route::is('org.branches.index') ? 'active' : '' }}"
-                                            href="{{ route('org.branches.index') }}">
-                                            <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
-                                            <span>Branch List</span>
-                                        </a>
-                                    </li>
-                                @endperm
-                            </ul>
-                        </li>
-                    @endperm
-                @endpermgroup
-            @endpermgroup --}}
-
-            {{-- branch management module end --}}
-
-            {{-- MME Program management module start --}}
-            @permgroup(['category.index'])
+            {{-- Academic Management --}}
+            @permgroup(['academic'])
                 <li class="sidebar-menu-group-title">Academic Management</li>
-                @permgroup(['category.index'])
-                    @perm('category.index')
-                        <li class=" dropdown ">
-                            <a href="javascript:void(0)">
-                                <i class="ri-book-2-line"></i>
-                                <span>Academic</span>
-                            </a>
-
-                            <ul class="sidebar-submenu">
-
-                                @perm('category.index')
-                                    <li>
-                                        <a class="{{ Route::is('category.index') ? 'active' : '' }}"
-                                            href="{{ route('category.index') }}">
-                                            <i class="ri-file-copy-2-line"></i>
-                                            <span>Category List</span>
-                                        </a>
-                                    </li>
-                                @endperm
-                            </ul>
-
-                            {{-- <ul class="sidebar-submenu">
-
-                                @perm('sub.category.index')
-                                    <li>
-                                        <a class="{{ Route::is('sub.category.index') ? 'active' : '' }}"
-                                            href="{{ route('sub.category.index') }}">
-                                            <i class="ri-file-copy-2-line"></i>
-                                            <span>Sub-Category List</span>
-                                        </a>
-                                    </li>
-                                @endperm
-                            </ul> --}}
-
-                            <ul class="sidebar-submenu">
-
-                                @perm('academic.index')
-                                    <li>
-                                        <a class="{{ Route::is('academic.index') ? 'active' : '' }}"
-                                            href="{{ route('academic.index') }}">
-                                            <i class="ri-book-2-line"></i>
-                                            <span>Academic List</span>
-                                        </a>
-                                    </li>
-                                @endperm
-                            </ul>
-                        </li>
-                    @endperm
-                @endpermgroup
+                <li class="dropdown {{ Route::is('category.*') || Route::is('academic.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-book-2-line menu-icon"></i>
+                            <span>Academic</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('category.index')
+                            <li class="{{ Route::is('category.index') ? 'active' : '' }}">
+                                <a href="{{ route('category.index') }}">
+                                    <i class="ri-file-copy-2-line"></i>
+                                    <span>Category List</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('academic.index')
+                            <li class="{{ Route::is('academic.index') ? 'active' : '' }}">
+                                <a href="{{ route('academic.index') }}">
+                                    <i class="ri-book-2-line"></i>
+                                    <span>Academic List</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
             @endpermgroup
 
-            {{-- MME Program management module start --}}
-            @permgroup(['program.courses.index'])
+            {{-- Program Management --}}
+            @permgroup(['program'])
                 <li class="sidebar-menu-group-title">Program Management</li>
-
-                <li class=" dropdown ">
-                    <a href="javascript:void(0)">
-                        <i class="ri-survey-line"></i>
-                        <span>Program</span>
+                <li class="dropdown {{ Route::is('program.*') || Route::is('defense.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-survey-line menu-icon"></i>
+                            <span>Program</span>
+                        </div>
                     </a>
-
                     <ul class="sidebar-submenu">
-
                         @perm('program.courses.index')
-                            <li>
-                                <a class="{{ Route::is('program.courses.index') ? 'active' : '' }}"
-                                    href="{{ route('program.courses.index') }}">
+                            <li class="{{ Route::is('program.courses.index') ? 'active' : '' }}">
+                                <a href="{{ route('program.courses.index') }}">
                                     <i class="ri-file-list-line"></i>
                                     <span>Course List</span>
                                 </a>
                             </li>
                         @endperm
-
                         @perm('program.courseCategories.index')
-                            <li>
-                                <a class="{{ Route::is('program.courseCategories.index') ? 'active' : '' }}"
-                                    href="{{ route('program.courseCategories.index') }}">
+                            <li class="{{ Route::is('program.courseCategories.index') ? 'active' : '' }}">
+                                <a href="{{ route('program.courseCategories.index') }}">
                                     <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
                                     <span>Course Category</span>
                                 </a>
                             </li>
                         @endperm
-
-
+                        @perm('defense.research.index')
+                            <li class="{{ Route::is('defense.research.index') ? 'active' : '' }}">
+                                <a href="{{ route('defense.research.index') }}">
+                                    <i class="ri-microscope-line"></i>
+                                    <span>Research</span>
+                                </a>
+                            </li>
+                        @endperm
                     </ul>
                 </li>
-
-
-                @perm('defense.research.index')
-                    <li>
-                        <a class="{{ Route::is('defense.research.index') ? 'active' : '' }}"
-                            href="{{ route('defense.research.index') }}">
-                            <i class="ri-microscope-line"></i>
-                            <span>Research</span>
-                        </a>
-                    </li>
-                @endperm
-
-
             @endpermgroup
 
-
-
-
-
-
-
-
-            {{-- mme management module start --}}
-            @permgroup(['faculty.index'])
-                <li class="sidebar-menu-group-title ">People Management</li>
-
-                <ul>
-                    @perm('faculty.index')
-                        <li>
-                            <a class="{{ Route::is('designation.index') ? 'active' : '' }}"
-                                href="{{ route('designation.index') }}">
-                                <i class="ri-task-line"></i>
-                                <span>Designation List</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="{{ Route::is('faculty.index') ? 'active' : '' }}" href="{{ route('faculty.index') }}">
-                                <i class="ri-user-2-line"></i>
-                                <span>Faculty List</span>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="{{ Route::is('staff.index') ? 'active' : '' }}" href="{{ route('staff.index') }}">
-                                <i class="ri-group-line"></i>
-                                <span>Officers & Staff List</span>
-                            </a>
-                        </li>
-                    @endperm
-                </ul>
-
-            @endpermgroup
-
-            {{-- mme Partners module start --}}
-            @permgroup(['partners.index'])
-                <li class="sidebar-menu-group-title">Partners Management</li>
-                @permgroup(['partners.index'])
-                    @perm('partners.index')
-                        <li>
-                            <a class="{{ Route::is('partners.index') ? 'active' : '' }}" href="{{ route('partners.index') }}">
-                                <i class="ri-team-line"></i>
-                                <span>Partners List</span>
-                            </a>
-                        </li>
-                    @endperm
-                @endpermgroup
-            @endpermgroup
-
-            {{-- notice --}}
-            @permgroup(['notice.index'])
-                <li class="sidebar-menu-group-title">Notice Board Management</li>
-                @permgroup(['notice.index'])
-                    @perm('notice.index')
-                        <li>
-                            <a class="{{ Route::is('notice.index') ? 'active' : '' }}" href="{{ route('notice.index') }}">
-                                <i class="ri-notification-3-line"></i>
-                                <span>Notice List</span>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="{{ Route::is('noticeCategory.index') ? 'active' : '' }}"
-                                href="{{ route('noticeCategory.index') }}">
-                                <i class="ri-file-copy-2-line"></i>
-                                <span>Notice Categories</span>
-                            </a>
-                        </li>
-                    @endperm
-                @endpermgroup
-            @endpermgroup
-
-            {{-- lab management module start --}}
-
-
-            @permgroup(['lab.index'])
-                <li class="sidebar-menu-group-title">Lab & Facilities Management</li>
-
-                @perm('lab.index')
-                    <li>
-                        <a class="{{ Route::is('lab.index') ? 'active' : '' }}" href="{{ route('lab.index') }}">
-                            <i class="ri-flask-line"></i>
-                            <span>Lab & Facility List</span>
-                        </a>
-                    </li>
-                @endperm
-
-            @endpermgroup
-
-
-
-
-
-            @permgroup(['banner.index'])
-                <li class="sidebar-menu-group-title">Banner Management</li>
-
-                @perm('banner.index')
-                    <li>
-                        <a class="{{ Route::is('banner.index') ? 'active' : '' }}" href="{{ route('banner.index') }}">
-                            <i class="ri-window-line"></i>
-                            <span>ALL Banner</span>
-                        </a>
-                    </li>
-                @endperm
-
-            @endpermgroup
-
-
-            {{-- Gallery --}}
-            @permgroup(['gallery.index'])
-                <li class="sidebar-menu-group-title">Gallery Management</li>
-
-                <li class=" dropdown ">
-                    <a href="javascript:void(0)">
-                        <iconify-icon icon="solar:gallery-wide-linear" class="menu-icon"></iconify-icon>
-                        <span>Gallery</span>
+            {{-- People Management --}}
+            @permgroup(['designation', 'faculty', 'member'])
+                <li class="sidebar-menu-group-title">People Management</li>
+                <li class="dropdown {{ Route::is('designation.*') || Route::is('faculty.*') || Route::is('staff.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-user-2-line menu-icon"></i>
+                            <span>People</span>
+                        </div>
                     </a>
                     <ul class="sidebar-submenu">
+                        @perm('designation.index')
+                            <li class="{{ Route::is('designation.index') ? 'active' : '' }}">
+                                <a href="{{ route('designation.index') }}">
+                                    <i class="ri-task-line"></i>
+                                    <span>Designation List</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('faculty.index')
+                            <li class="{{ Route::is('faculty.index') ? 'active' : '' }}">
+                                <a href="{{ route('faculty.index') }}">
+                                    <i class="ri-user-2-line"></i>
+                                    <span>Faculty List</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('staff.index')
+                            <li class="{{ Route::is('staff.index') ? 'active' : '' }}">
+                                <a href="{{ route('staff.index') }}">
+                                    <i class="ri-group-line"></i>
+                                    <span>Officers & Staff List</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup
 
+            {{-- Partners Management --}}
+            {{-- @permgroup(['partnership'])
+                <li class="sidebar-menu-group-title">Partners Management</li>
+                <li class="dropdown {{ Route::is('partners.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-team-line menu-icon"></i>
+                            <span>Partners</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('partners.index')
+                            <li class="{{ Route::is('partners.index') ? 'active' : '' }}">
+                                <a href="{{ route('partners.index') }}">
+                                    <i class="ri-team-line"></i>
+                                    <span>Partners List</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup --}}
+
+            {{-- Notice Board Management --}}
+            @permgroup(['notice', 'notice-category'])
+                <li class="sidebar-menu-group-title">Notice Board Management</li>
+                <li class="dropdown {{ Route::is('notice.*') || Route::is('noticeCategory.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-notification-3-line menu-icon"></i>
+                            <span>Notice Board</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('notice.index')
+                            <li class="{{ Route::is('notice.index') ? 'active' : '' }}">
+                                <a href="{{ route('notice.index') }}">
+                                    <i class="ri-notification-3-line"></i>
+                                    <span>Notice List</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('noticeCategory.index')
+                            <li class="{{ Route::is('noticeCategory.index') ? 'active' : '' }}">
+                                <a href="{{ route('noticeCategory.index') }}">
+                                    <i class="ri-file-copy-2-line"></i>
+                                    <span>Notice Categories</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup
+
+            {{-- Lab & Facilities Management --}}
+            @permgroup(['lab'])
+                <li class="sidebar-menu-group-title">Lab & Facilities Management</li>
+                <li class="dropdown {{ Route::is('lab.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-flask-line menu-icon"></i>
+                            <span>Lab & Facility</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('lab.index')
+                            <li class="{{ Route::is('lab.index') ? 'active' : '' }}">
+                                <a href="{{ route('lab.index') }}">
+                                    <i class="ri-flask-line"></i>
+                                    <span>Lab & Facility List</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup
+
+            {{-- Banner Management --}}
+            @permgroup(['banner'])
+                <li class="sidebar-menu-group-title">Banner Management</li>
+                <li class="dropdown {{ Route::is('banner.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-window-line menu-icon"></i>
+                            <span>Banner</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('banner.index')
+                            <li class="{{ Route::is('banner.index') ? 'active' : '' }}">
+                                <a href="{{ route('banner.index') }}">
+                                    <i class="ri-window-line"></i>
+                                    <span>ALL Banner</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup
+
+            {{-- Gallery Management --}}
+            @permgroup(['all-galleries'])
+                <li class="sidebar-menu-group-title">Gallery Management</li>
+                <li class="dropdown {{ Route::is('gallery.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <iconify-icon icon="solar:gallery-wide-linear" class="menu-icon"></iconify-icon>
+                            <span>Gallery</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
                         @perm('gallery.index')
-                            <li>
-                                <a class="{{ Route::is('gallery.index') ? 'active' : '' }}"
-                                    href="{{ route('gallery.index') }}">
+                            <li class="{{ Route::is('gallery.index') ? 'active' : '' }}">
+                                <a href="{{ route('gallery.index') }}">
                                     <iconify-icon icon="solar:gallery-wide-linear" class="menu-icon"></iconify-icon>
                                     <span>Gallery List</span>
                                 </a>
                             </li>
                         @endperm
-
                         @perm('gallery.create')
-                            <li>
-                                <a class="{{ Route::is('gallery.create') ? 'active' : '' }}"
-                                    href="{{ route('gallery.create') }}">
+                            <li class="{{ Route::is('gallery.create') ? 'active' : '' }}">
+                                <a href="{{ route('gallery.create') }}">
                                     <i class="ri-file-edit-line"></i>
                                     <span>Create Gallery</span>
                                 </a>
@@ -299,178 +258,193 @@
                         @endperm
                     </ul>
                 </li>
-
             @endpermgroup
 
-            {{-- News & Events --}}
-            @permgroup(['news.index'])
+            {{-- News & Events Management --}}
+            @permgroup(['all-news-events'])
                 <li class="sidebar-menu-group-title">News & Events Management</li>
-
-                @perm('news.index')
-                    <li>
-                        <a class="{{ Route::is('news.index') ? 'active' : '' }}" href="{{ route('news.index') }}">
-                            <i class="ri-calendar-event-line"></i>
-                            <span>News Events List</span>
-                        </a>
-                    </li>
-                @endperm
-                @perm('news.create')
-                    <li>
-                        <a class="{{ Route::is('news.create') ? 'active' : '' }}" href="{{ route('news.create') }}">
-                            <i class="ri-file-edit-line"></i>
-                            <span>Create News Events</span>
-                        </a>
-                    </li>
-                @endperm
-
-            @endpermgroup
-
-            {{-- Industry Service --}}
-            @permgroup(['downloadfile.index'])
-                <li class="sidebar-menu-group-title">Industry Service</li>
-
-                <li class=" dropdown ">
-                    <a href="javascript:void(0)">
-                       <i class="ri-settings-5-line"></i>
-
-
-                        <span>Industry Service</span>
+                <li class="dropdown {{ Route::is('news.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-calendar-event-line menu-icon"></i>
+                            <span>News & Events</span>
+                        </div>
                     </a>
-
                     <ul class="sidebar-submenu">
-
-                        @perm('industryService.index')
-                            <li>
-                                <a class="{{ Route::is('industryService.index') ? 'active' : '' }}"
-                                    href="{{ route('industryService.index') }}">
-                                   <i class="ri-briefcase-line"></i>
-                                    <span>ALL Industry Services</span>
+                        @perm('news.index')
+                            <li class="{{ Route::is('news.index') ? 'active' : '' }}">
+                                <a href="{{ route('news.index') }}">
+                                    <i class="ri-calendar-event-line"></i>
+                                    <span>News Events List</span>
                                 </a>
                             </li>
-                            <li>
-                                <a class="{{ Route::is('serviceGallery.index') ? 'active' : '' }}"
-                                    href="{{ route('serviceGallery.index') }}">
-                                  <i class="ri-folder-image-line"></i>
-                                    <span>Service Gallery.</span>
+                        @endperm
+                        @perm('news.create')
+                            <li class="{{ Route::is('news.create') ? 'active' : '' }}">
+                                <a href="{{ route('news.create') }}">
+                                    <i class="ri-file-edit-line"></i>
+                                    <span>Create News Events</span>
                                 </a>
                             </li>
                         @endperm
                     </ul>
                 </li>
-
             @endpermgroup
 
-            @permgroup(['downloadfile.index'])
+            {{-- Industry Service --}}
+            @permgroup(['all-services'])
+                <li class="sidebar-menu-group-title">Industry Service</li>
+                <li class="dropdown {{ Route::is('industryService.*') || Route::is('serviceGallery.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-settings-5-line menu-icon"></i>
+                            <span>Industry Service</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('industryService.index')
+                            <li class="{{ Route::is('industryService.index') ? 'active' : '' }}">
+                                <a href="{{ route('industryService.index') }}">
+                                    <i class="ri-briefcase-line"></i>
+                                    <span>ALL Industry Services</span>
+                                </a>
+                            </li>
+                        @endperm
+                        {{-- @perm('serviceGallery.index')
+                            <li class="{{ Route::is('serviceGallery.index') ? 'active' : '' }}">
+                                <a href="{{ route('serviceGallery.index') }}">
+                                    <i class="ri-folder-image-line"></i>
+                                    <span>Service Gallery</span>
+                                </a>
+                            </li>
+                        @endperm --}}
+                    </ul>
+                </li>
+            @endpermgroup
+
+            {{-- Downloads Management --}}
+            @permgroup(['downloads', 'downloadCategory'])
                 <li class="sidebar-menu-group-title">Downloads Management</li>
-
-                @perm('downloadfile.index')
-                    <li>
-                        <a class="{{ Route::is('downloadfile.index') ? 'active' : '' }}"
-                            href="{{ route('downloadfile.index') }}">
-                            <i class="ri-download-cloud-2-line"></i>
-                            <span>Download List</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="{{ Route::is('downloadCategory.index') ? 'active' : '' }}"
-                            href="{{ route('downloadCategory.index') }}">
-                            <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
-                            <span>Download Category</span>
-                        </a>
-                    </li>
-                @endperm
-
+                <li class="dropdown {{ Route::is('downloadfile.*') || Route::is('downloadCategory.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-download-cloud-2-line menu-icon"></i>
+                            <span>Downloads</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('downloadfile.index')
+                            <li class="{{ Route::is('downloadfile.index') ? 'active' : '' }}">
+                                <a href="{{ route('downloadfile.index') }}">
+                                    <i class="ri-download-cloud-2-line"></i>
+                                    <span>Download List</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('downloadCategory.index')
+                            <li class="{{ Route::is('downloadCategory.index') ? 'active' : '' }}">
+                                <a href="{{ route('downloadCategory.index') }}">
+                                    <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
+                                    <span>Download Category</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
             @endpermgroup
 
-
-            {{-- Contact --}}
-            @permgroup(['settings.index'])
+            {{-- Contact Management --}}
+            {{-- @permgroup(['contacts'])
                 <li class="sidebar-menu-group-title">Contact Management</li>
+                <li class="dropdown {{ Route::is('contact.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-mail-line menu-icon"></i>
+                            <span>Contact</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('contact.index')
+                            <li class="{{ Route::is('contact.index') ? 'active' : '' }}">
+                                <a href="{{ route('contact.index') }}">
+                                    <i class="ri-mail-line"></i>
+                                    <span>ALL Contacts</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
+            @endpermgroup --}}
 
-
-                 @perm('contact.index')
-                    <li>
-                        <a class="{{ Route::is('contact.index') ? 'active' : '' }}" href="{{ route('contact.index') }}">
-                           <i class="ri-mail-line"></i>
-                            <span>ALL Contacts</span>
-                        </a>
-                    </li>
-                @endperm
-            @endpermgroup
-
-
-
-
-            @permgroup(['settings.index'])
+            {{-- Settings Management --}}
+            @permgroup(['settings'])
                 <li class="sidebar-menu-group-title">Settings Management</li>
-
-                @perm('settings.index')
-                    <li>
-                        <a class="{{ Route::is('settings.index') ? 'active' : '' }}" href="{{ route('settings.index') }}">
-                            <i class="ri-settings-4-line"></i>
-                            <span>Website Settings</span>
-                        </a>
-                    </li>
-                @endperm
-
+                <li class="dropdown {{ Route::is('settings.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="ri-settings-4-line menu-icon"></i>
+                            <span>Settings</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('settings.index')
+                            <li class="{{ Route::is('settings.index') ? 'active' : '' }}">
+                                <a href="{{ route('settings.index') }}">
+                                    <i class="ri-settings-4-line"></i>
+                                    <span>Website Settings</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
             @endpermgroup
 
-
-
-            @permgroup(['usermanage.users', 'rbac.permissions', 'rbac.role'])
+            {{-- User Management --}}
+            @permgroup(['usermanage', 'rbac', 'security'])
                 <li class="sidebar-menu-group-title">User Management</li>
-                @permgroup(['usermanage.users']) {{-- prefix ভিত্তিক হেডিং অটো-শো/হাইড --}}
-                    {{-- @if (can_route('usermanage.users.index')) you can use this system if you want @prem and @if both system are work --}}
-
-                    @perm('usermanage.users.index')
-                        <li class="{{ Route::is('usermanage.users.index') ? 'active' : '' }}">
-                            <a href="{{ route('usermanage.users.index') }}">
-                                <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
-                                <span>Users</span>
-                            </a>
-                        </li>
-                    @endperm
-                @endpermgroup
-
-                {{-- Role management menu --}}
-                @permgroup(['rbac.role'])
-                    <li class=" {{ Route::is('rbac.role.list') ? 'active' : '' }}">
-                        <a href="{{ route('rbac.role.list') }}">
-                            <i class="ri-user-settings-line text-xl me-14 d-flex w-auto"></i>
-                            <span>Role</span>
-                        </a>
-                    </li>
-                @endpermgroup
-
-                {{-- Permission management menu --}}
-                @permgroup(['rbac.permissions'])
-                    @perm('rbac.permissions.index')
-                        <li class=" {{ Route::is('rbac.permissions.index') ? 'active' : '' }}">
-                            <a href="{{ route('rbac.permissions.index') }}">
-                                <i class="ri-shield-keyhole-line me-1"></i>
-                                <span>Permission</span>
-                            </a>
-                        </li>
-                    @endperm
-                @endpermgroup
-
-                {{-- Firewall management menu --}}
-                @permgroup(['security.firewall'])
-                    @perm('security.firewall.index')
-                        <li class="{{ Route::is('security.firewall.index') ? 'active' : '' }}">
-                            <a href="{{ route('security.firewall.index') }}">
-                                <i class="ri-fire-line me-1"></i>
-                                <span>Firewall</span>
-                            </a>
-
-                        </li>
-                    @endperm
-                @endpermgroup
-
-
+                <li class="dropdown {{ Route::is('usermanage.users.*') || Route::is('rbac.*') || Route::is('security.firewall.*') ? 'active' : '' }}">
+                    <a href="javascript:void(0)" class="-toggle d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <iconify-icon icon="flowbite:users-group-outline" class="menu-icon"></iconify-icon>
+                            <span>User</span>
+                        </div>
+                    </a>
+                    <ul class="sidebar-submenu">
+                        @perm('usermanage.users.index')
+                            <li class="{{ Route::is('usermanage.users.index') ? 'active' : '' }}">
+                                <a href="{{ route('usermanage.users.index') }}">
+                                    <iconify-icon icon="flowbite:users-outline" class="menu-icon"></iconify-icon>
+                                    <span>Users</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('rbac.role.list')
+                            <li class="{{ Route::is('rbac.role.list') ? 'active' : '' }}">
+                                <a href="{{ route('rbac.role.list') }}">
+                                    <iconify-icon icon="mdi:shield-account-outline" class="menu-icon"></iconify-icon>
+                                    <span>Roles</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('rbac.permissions.index')
+                            <li class="{{ Route::is('rbac.permissions.index') ? 'active' : '' }}">
+                                <a href="{{ route('rbac.permissions.index') }}">
+                                    <iconify-icon icon="mdi:lock-check-outline" class="menu-icon"></iconify-icon>
+                                    <span>Permissions</span>
+                                </a>
+                            </li>
+                        @endperm
+                        @perm('security.firewall.index')
+                            <li class="{{ Route::is('security.firewall.index') ? 'active' : '' }}">
+                                <a href="{{ route('security.firewall.index') }}">
+                                    <iconify-icon icon="mdi:shield-outline" class="menu-icon"></iconify-icon>
+                                    <span>Firewall</span>
+                                </a>
+                            </li>
+                        @endperm
+                    </ul>
+                </li>
             @endpermgroup
-
 
         </ul>
     </div>

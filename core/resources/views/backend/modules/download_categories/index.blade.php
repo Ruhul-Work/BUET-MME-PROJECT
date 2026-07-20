@@ -110,10 +110,17 @@
                     },
                     error: function(xhr) {
                         if (xhr.status === 422) {
-                            const msg = xhr.responseJSON?.msg || 'Cannot delete this Dowaload Category.';
+                            const msg = xhr.responseJSON?.msg || 'Cannot delete this Download Category.';
                             Swal && Swal.fire({
                                 icon: 'warning',
                                 title: 'Blocked',
+                                text: msg
+                            });
+                        } else if (xhr.status === 409) {
+                            const msg = xhr.responseJSON?.msg || 'Cannot delete: Downloads are attached to this category.';
+                            Swal && Swal.fire({
+                                icon: 'warning',
+                                title: 'Cannot Delete',
                                 text: msg
                             });
                         } else if (xhr.status === 403) {

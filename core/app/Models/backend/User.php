@@ -10,7 +10,7 @@ use App\Models\backend\Role;
 
 class User extends Authenticatable  
 {
-    use HasFactory, Notifiable, SoftDeletes, HasPermissions;
+    use HasFactory, Notifiable, HasPermissions;
 
     protected $table = 'users'; 
 

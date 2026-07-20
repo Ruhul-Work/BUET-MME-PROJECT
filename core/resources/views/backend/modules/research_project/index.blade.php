@@ -33,7 +33,7 @@
                     @include('backend.include.buttons')
                 </ul>
 
-                @perm('research.store')
+                @perm('defense.research.store')
                     <a href="{{ route('defense.research.create') }}"
                         class="d-flex btn btn-primary btn-sm px-12 py-8 radius-8">
                         <iconify-icon icon="ic:baseline-plus" class="text-xl"></iconify-icon>Add Research

@@ -53,7 +53,8 @@
                         </div>
                     </div>
 
-                        <div class="col-12 mb-20">
+                    {{-- image --}}
+                    <div class="col-md-6 mb-20">
                         <label class="form-label text-sm mb-8">Image</label>
                         <input type="file" name="image" id="imageInput"
                             class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
@@ -71,9 +72,40 @@
                         </div>
                     </div>
 
+                    {{-- icon --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Icon (Image)</label>
+                        <input type="file" name="icon" id="iconInput"
+                            class="form-control radius-8 @error('icon') is-invalid @enderror" accept="image/*">
+                        <div class="invalid-feedback d-block icon-error"
+                            style="{{ $errors->has('icon') ? '' : 'display:none' }}">
+                            {{ $errors->first('icon') }}
+                        </div>
+
+                        <div class="mt-2">
+                            <img id="iconPreview" src="#" alt="preview" class="d-none h-auto rounded"
+                                style="max-height:80px; object-fit:contain;">
+                        </div>
+
+                        <div class="form-text small">Preferred format: SVG or PNG transparent.</div>
+                    </div>
+
+
+                    </div>
+
+                    {{-- short description --}}
+                    <div class="col-12 mb-20">
+                        <label class="form-label text-sm mb-8">Short Description</label>
+                        <textarea name="short_description" rows="3"
+                            class="form-control radius-8 @error('short_description') is-invalid @enderror" placeholder="Brief summary for cards...">{{ old('short_description') }}</textarea>
+                        @error('short_description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     {{-- description --}}
-                    <div class="col-12">
-                        <label class="form-label">Description</label>
+                    <div class="col-12 mb-20">
+                        <label class="form-label text-sm mb-8">Description</label>
                         <textarea name="description" id="description" rows="6"
                             class="form-control @error('description') is-invalid @enderror" placeholder="Full description...">{!! old('description') !!}</textarea>
 
@@ -120,7 +152,7 @@
     <script>
         (function() {
 
-          const imageInput = document.getElementById('imageInput');
+            const imageInput = document.getElementById('imageInput');
             const imagePreview = document.getElementById('imagePreview');
 
             if (imageInput) {
@@ -135,6 +167,26 @@
                     reader.onload = function(ev) {
                         imagePreview.src = ev.target.result;
                         imagePreview.classList.remove('d-none');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const iconInput = document.getElementById('iconInput');
+            const iconPreview = document.getElementById('iconPreview');
+
+            if (iconInput) {
+                iconInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) {
+                        iconPreview.src = '#';
+                        iconPreview.classList.add('d-none');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        iconPreview.src = ev.target.result;
+                        iconPreview.classList.remove('d-none');
                     };
                     reader.readAsDataURL(file);
                 });

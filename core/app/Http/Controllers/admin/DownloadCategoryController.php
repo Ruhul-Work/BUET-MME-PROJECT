@@ -143,7 +143,20 @@ class DownloadCategoryController extends Controller
 
     public function destroy(Request $request, DownloadCategory $downloadCategory)
     {
-     
+        // Check if any downloads are attached to this category
+        $downloadCount = \App\Models\Download::where('download_category_id', $downloadCategory->id)->count();
+
+        if ($downloadCount > 0) {
+            if ($request->ajax()) {
+                return response()->json([
+                    'status'  => 'error',
+                    'msg'     => "Cannot delete: {$downloadCount} download(s) are attached to this category. Remove them first.",
+                ], 409);
+            }
+
+            return back()->with('error', "Cannot delete: {$downloadCount} download(s) are attached to this category.");
+        }
+      
         $downloadCategory->delete();
 
         if ($request->ajax()) {

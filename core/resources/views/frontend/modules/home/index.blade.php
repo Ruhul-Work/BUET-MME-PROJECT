@@ -6,8 +6,11 @@
 
 @section('content')
     <!-- Hero Area -->
+    <style>
 
-    <div class="th-hero-wrapper hero-1" id="hero">
+    </style>
+
+    <div class="th-hero-wrapper hero-1" id="hero" style="position: relative;">
         <div class="swiper th-slider" id="heroSlide" data-slider-options='{"effect":"fade"}'>
             <div class="swiper-wrapper">
 
@@ -17,10 +20,10 @@
                             <div class="th-hero-bg" data-bg-src="{{ asset($banner->image) }}">
                             </div>
                             <div class="container th-container2">
-                                <div class="row">
-                                    <div class="col-xxl-12 col-xl-12 col-lg-12">
+                                <div class="row align-items-center">
+                                    <div class="col-xxl-8 col-xl-8 col-lg-8">
                                         <div class="hero-style1">
-                                            <div class="hero-text-wrap">
+                                            <div class="hero-text-wrap text-start">
                                                 <p class=" text-white" data-ani="slideinup" data-ani-delay="0.5s">
                                                     {{ $banner->title }} </p>
                                                 <h1 class="hero-title text-white" data-ani="slideinup"
@@ -28,7 +31,7 @@
                                                     {{ $banner->sub_title }}
                                                 </h1>
 
-                                                <div class="btn-wrap justify-content-center justify-content-center"
+                                                <div class="btn-wrap justify-content-start"
                                                     data-ani="slideinup" data-ani-delay="0.8s">
                                                     <a href="{{ route('prospective.student') }}" class="th-btn white-hover th-icon"> Prospective Student</a>
                                                     <a href="https://dev.bintelbd.com/mme/academic-category/undergraduate-program" class="th-btn style-border1 th-icon white-hover">View Program</a>
@@ -36,7 +39,6 @@
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -45,7 +47,32 @@
                 @endforeach
             </div>
 
-            <div class="slider-pagination"></div>
+            <div class="slider-pagination-container-overlay container th-container2">
+                <div class="slider-pagination" style="transform: translateY(20px);"></div>
+            </div>
+        </div>
+
+        <!-- Static Overlay for News & Events -->
+        <div class="hero-static-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; display: flex; align-items: center;">
+            <div class="container th-container2" style="pointer-events: auto;">
+                <div class="row align-items-center">
+                    <div class="col-xxl-4 col-xl-4 col-lg-4 offset-lg-8 offset-xl-8 offset-xxl-8">
+                        <div class="hero-events-list">
+                            <h4 class="text-white mb-4 pb-2" style="border-bottom: 1px solid rgba(255,255,255,0.2);">Latest News & Events</h4>
+                            <div class="events-scroll-area">
+                                @foreach ($events as $event)
+                                    <a href="{{ route('news-events.details', Crypt::encrypt($event->id)) }}" class="hero-event-item">
+                                        <h6 class="event-title">{{ $event->title }}</h6>
+                                        <div class="event-date">
+                                            <i class="fa-regular fa-calendar-days me-1"></i> {{ \Carbon\Carbon::parse($event->date)->format('d M, Y') }}
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <!--======== / Hero Section ========-->
@@ -147,8 +174,8 @@
                         <div class="stat-card card-5">
                             <div class="stat-content">
                                 <span class="stat-icon">🧪</span>
-                                <span class="stat-number">20+</span>
-                                <span class="stat-label">Active Research Labs</span>
+                                <span class="stat-number">12+</span>
+                                <span class="stat-label">Active Labs</span>
                             </div>
                         </div>
 
@@ -246,7 +273,7 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-        
+
           @media (max-width: 1199px) {
             .notice-shape {
                 display: none;
@@ -326,7 +353,7 @@
         }
     </style>
 
-    <section class="mme-section">
+    <!-- <section class="mme-section">
         <div class="container">
             <div class="mme-title-area">
                 <h2>Why Study MME</h2>
@@ -393,12 +420,12 @@
 
             </div>
         </div>
-    </section>
+    </section> -->
 
 
 
-
-    <section class="faq-area-1 position-relative overflow-hidden">
+    <!-- notice section -->
+    <!-- <section class="faq-area-1 position-relative overflow-hidden">
 
         <div class="faq-shape3 movingX shape-mockup" data-bottom="0%" data-right="2%">
             <img src="{{ asset('theme/frontend/assets/img/icon/notice.png') }}" alt="shape">
@@ -443,7 +470,7 @@
                         @endphp
 
                         <ul class="nav nav-tabs nav-fill" id="noticeTabs" role="tablist">
-                            <!-- ALL tab -->
+
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="all-tab" data-bs-toggle="tab"
                                     data-bs-target="#all" type="button" role="tab" aria-controls="all"
@@ -452,7 +479,7 @@
                                 </button>
                             </li>
 
-                            <!-- dynamic category tabs -->
+
                             @foreach ($notice_categories as $index => $cat)
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link" id="{{ tabId('cat', $cat->name, $cat->id) }}-tab"
@@ -466,7 +493,7 @@
                         </ul>
 
                         <div class="tab-content tab-content-area" id="noticeTabsContent">
-                            <!-- ALL tab pane -->
+
                             <div class="tab-pane fade show active" id="all" role="tabpanel"
                                 aria-labelledby="all-tab">
                                 @if ($notices->count())
@@ -498,7 +525,7 @@
                                 @endif
                             </div>
 
-                            <!-- category-specific panes -->
+
                             @foreach ($notice_categories as $index => $cat)
                                 <div class="tab-pane fade" id="{{ tabId('cat', $cat->name, $cat->id) }}" role="tabpanel"
                                     aria-labelledby="{{ tabId('cat', $cat->name, $cat->id) }}-tab">
@@ -543,6 +570,200 @@
 
                     </div>
 
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="faq-area-1 position-relative overflow-hidden">
+        <div class="faq-shape3 movingX shape-mockup" data-bottom="0%" data-right="2%">
+            <img src="{{ asset('theme/frontend/assets/img/icon/notice.png') }}" alt="shape">
+        </div>
+        <div class="ripple-shape d-none d-xl-block">
+            <span class="ripple-1"></span>
+            <span class="ripple-2"></span>
+            <span class="ripple-3"></span>
+            <span class="ripple-4"></span>
+            <span class="ripple-5"></span>
+        </div>
+        <div class="container">
+            <div class="row gy-30 gx-30 justify-content-center">
+                <!-- Left Side: Modern Academic Resources (3 cards per row) -->
+                <div class="col-xl-7 col-lg-7 col-md-12 order-xl-1 order-lg-1 order-2">
+                    <div class="title-area mb-30 text-start">
+                        <span class="sub-title text-anim" style="color: var(--primary-light); font-weight: 700; letter-spacing: 1.5px;">ACADEMIC PORTALS</span>
+                        <h2 class="sec-title text-anim2" style="font-size: 32px; font-weight: 800; color: #1a2b48; margin-top: 5px;">Resources & Quick Links</h2>
+                    </div>
+
+                    <div class="row g-4 academic-resources-wrapper">
+                        @php
+                            $cardColors = ['card-accent-blue', 'card-accent-violet', 'card-accent-teal', 'card-accent-emerald', 'card-accent-amber', 'card-accent-rose'];
+                            $fallbackIcons = ['fa-clock', 'fa-file-pdf', 'fa-graduation-cap', 'fa-award', 'fa-calendar-alt', 'fa-folder-open'];
+                        @endphp
+
+                        @foreach ($academicCats as $index => $cat)
+                            @php
+                                $colorClass = $cardColors[$index % count($cardColors)];
+                                $iconClass = $fallbackIcons[$index % count($fallbackIcons)];
+                            @endphp
+                            <div class="col-xl-4 col-md-4 col-sm-6 col-12">
+                                <div class="resource-card {{ $colorClass }}">
+                                    <div>
+                                        <div class="resource-icon-box">
+                                            @if(!empty($cat->icon))
+                                                <img src="{{ asset($cat->icon) }}" alt="{{ $cat->title }}" style="width: 32px; height: 32px; object-fit: contain;">
+                                            @else
+                                                <i class="fas {{ $iconClass }}"></i>
+                                            @endif
+                                        </div>
+                                        <h4 class="resource-card-title">{{ $cat->title }}</h4>
+                                        <p class="resource-card-text">{!! \Illuminate\Support\Str::limit(strip_tags($cat->short_description ?? 'Explore ' . $cat->title . ' resources and academic details.'), 85) !!}</p>
+                                    </div>
+                                    @php
+                                        // Custom URL mapping based on slug
+                                        $customUrls = [
+                                            'pdf-file-link' => url('/downloads'),
+                                            'downloads'     => url('/downloads'),
+                                            'pdf'           => url('/downloads'),
+                                            'file' => url('/downloads'),
+                                            'file-download' => url('/downloads'),
+                                            'file-link' => url('/downloads'),
+                                            'File-Link' => url('/downloads'),
+                                            'File-link' => url('/downloads'),
+                                            'syllabus' => url('/downloads'),
+                                            'syllabus-pdfs' => url('/downloads'),
+
+
+                                        ];
+
+                                        // Check if slug exists in custom map, otherwise use default route
+                                        $cardUrl = array_key_exists($cat->slug, $customUrls)
+                                                    ? $customUrls[$cat->slug]
+                                                    : route('academic.category', $cat->slug);
+                                    @endphp
+                                    <a href="{{ $cardUrl }}" class="resource-card-btn">Explore <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Right Side: Dropdown-Filtered Notice Board (Slim Cards) -->
+                <div class="col-xl-5 col-lg-5 col-md-12 order-xl-2 order-lg-2 order-1">
+                    <div class="notice-container" style="margin-top: 142px;">
+                        <header class="notice-header d-flex align-items-center justify-content-between">
+                            <div>
+                                <h3 class="fw-bold text-white mb-1"><i class="fas fa-newspaper me-2"></i> Notice Board</h3>
+                                <p class="mb-0 text-white-50 small">Stay Updated with Announcements</p>
+                            </div>
+                            <div class="header-icon d-none d-md-block">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                        </header>
+
+                        @php
+                            if (!function_exists('tabId')) {
+                                function tabId($prefix, $name, $id)
+                                {
+                                    return $prefix . '-' . \Illuminate\Support\Str::slug($name) . '-' . $id;
+                                }
+                            }
+                        @endphp
+
+                        <!-- Dropdown Category Filter -->
+                        <div class="notice-filter-wrapper">
+                            <span class="fw-semibold text-muted small"><i class="fas fa-filter me-1"></i> Filter Category:</span>
+                            <select class="form-select w-auto custom-notice-select" id="noticeCategorySelect">
+                                <option value="all">All Notices</option>
+                                @foreach ($notice_categories as $cat)
+                                    <option value="{{ tabId('cat', $cat->name, $cat->id) }}">{{ $cat->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Hidden standard nav-tabs (kept in DOM for fully functional target pane trigger) -->
+                        <ul class="nav nav-tabs d-none" id="noticeTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="all-tab" data-bs-toggle="tab"
+                                    data-bs-target="#all" type="button" role="tab" aria-controls="all"
+                                    aria-selected="true">
+                                    All
+                                </button>
+                            </li>
+                            @foreach ($notice_categories as $index => $cat)
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="{{ tabId('cat', $cat->name, $cat->id) }}-tab"
+                                        data-bs-toggle="tab" data-bs-target="#{{ tabId('cat', $cat->name, $cat->id) }}"
+                                        type="button" role="tab"
+                                        aria-controls="{{ tabId('cat', $cat->name, $cat->id) }}" aria-selected="false">
+                                        {{ $cat->name }}
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+
+                        <div class="tab-content tab-content-area" id="noticeTabsContent">
+                            <!-- ALL tab pane -->
+                            <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="all-tab">
+                                @if ($notices->count())
+                                    @foreach ($notices as $notice)
+                                        <div class="notice-card {{ $notice->notice_type }}">
+                                            <div class="date-box">
+                                                <span class="date-month">{{ \Carbon\Carbon::parse($notice->notice_date)->format('M') }}</span>
+                                                <span class="date-day">{{ \Carbon\Carbon::parse($notice->notice_date)->format('d') }}</span>
+                                                <span class="date-year">{{ \Carbon\Carbon::parse($notice->notice_date)->format('Y') }}</span>
+                                            </div>
+
+                                            <div class="notice-content">
+                                                <div class="notice-title-row">
+                                                    <h5 class="fw-bold {{ $notice->notice_type }}">
+                                                        <i class="fas fa-bell notice-icon"></i> {{ $notice->title }}
+                                                    </h5>
+                                                </div>
+                                                <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">View Details <i class="fas fa-arrow-right ms-1"></i></a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <p class="text-muted small">No notices found.</p>
+                                @endif
+                            </div>
+
+                            <!-- category-specific panes -->
+                            @foreach ($notice_categories as $index => $cat)
+                                <div class="tab-pane fade" id="{{ tabId('cat', $cat->name, $cat->id) }}" role="tabpanel" aria-labelledby="{{ tabId('cat', $cat->name, $cat->id) }}-tab">
+                                    @if ($cat->notice && $cat->notice->count())
+                                        @foreach ($cat->notice as $notice)
+                                            <div class="notice-card {{ $notice->notice_type }}">
+                                                <div class="date-box">
+                                                    <span class="date-month">{{ \Carbon\Carbon::parse($notice->notice_date)->format('M') }}</span>
+                                                    <span class="date-day">{{ \Carbon\Carbon::parse($notice->notice_date)->format('d') }}</span>
+                                                    <span class="date-year">{{ \Carbon\Carbon::parse($notice->notice_date)->format('Y') }}</span>
+                                                </div>
+
+                                                <div class="notice-content">
+                                                    <div class="notice-title-row">
+                                                        <h5 class="fw-bold text-danger">
+                                                            <i class="fas fa-bell notice-icon"></i> {{ $notice->title }}
+                                                        </h5>
+                                                    </div>
+                                                    <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">View Details <i class="fas fa-arrow-right ms-1"></i></a>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <p class="text-muted small">No notices in this category.</p>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="btn-container">
+                            <a href="{{ route('notice-board.index') }}" class="btn-see-all">
+                                See All Notices <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -665,9 +886,9 @@
     </div>
 
 
-    <!-- Marquee Area  -->
+    <!-- Partners Area  -->
 
-    <div class="marquee-area space overflow-hidden">
+    <!-- <div class="marquee-area space overflow-hidden">
 
         <div class="container-fluid p-0">
 
@@ -707,7 +928,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 
 
     <!-- campus section start  -->
@@ -820,6 +1041,26 @@
 
 @section('script')
     <script>
+        // Dropdown Notice Filter Trigger
+        document.addEventListener('DOMContentLoaded', function() {
+            const noticeSelect = document.getElementById('noticeCategorySelect');
+            if (noticeSelect) {
+                noticeSelect.addEventListener('change', function() {
+                    const targetVal = this.value;
+                    let targetButton;
+                    if (targetVal === 'all') {
+                        targetButton = document.getElementById('all-tab');
+                    } else {
+                        targetButton = document.getElementById(targetVal + '-tab');
+                    }
+                    if (targetButton) {
+                        const tab = new bootstrap.Tab(targetButton);
+                        tab.show();
+                    }
+                });
+            }
+        });
+
         const displayList = document.getElementById("displayList");
         const scrollContainer = document.getElementById("scrollContainer");
         let animationId;

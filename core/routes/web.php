@@ -33,6 +33,8 @@ Route::get('/faqs', [HomeController::class, 'faqs'])->name('about.faq');
 Route::get('/people/faculty', [AllFacultyController::class, 'faculty'])->name('people.faculty');
 Route::get('/people/faculty/{id}', [AllFacultyController::class, 'facultyDetails'])->name('people.faculty.details');
 Route::get('/people/roles_and_responsibilities', [AllFacultyController::class, 'RoleResponse'])->name('people.role');
+Route::get('/people/support-officers', [AllFacultyController::class, 'supportOfficers'])->name('people.support_officers');
+Route::get('/people/support-staff', [AllFacultyController::class, 'supportStaff'])->name('people.support_staff');
 Route::get('/people/staff', [AllFacultyController::class, 'staff'])->name('people.staff');
 
 // News & Events Routes
@@ -68,7 +70,6 @@ Route::get('/academic-category/{slug}',[AcademicFrontController::class, 'categor
 
 // Academic single page
 Route::get('/academics/{slug}',[AcademicFrontController::class, 'show'])->name('academic.show');
-
 
 
 

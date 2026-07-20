@@ -167,9 +167,9 @@ Route::middleware(['web', 'auth', 'perm'])->group(function () {
         Route::get('research-page/create', [ResearchPageController::class, 'create'])->name('page.create');
         Route::post('research-page/list', [ResearchPageController::class, 'listAjax'])->name('page.list.ajax');
         Route::post('research-page', [ResearchPageController::class, 'store'])->name('page.store');
-        Route::get('research-page/{page}/edit', [ResearchPageController::class, 'edit'])->whereNumber('course')->name('page.edit');
-        Route::put('research-page/{page}', [ResearchPageController::class, 'update'])->name('page.update');
-        Route::delete('research-page/{page}', [ResearchPageController::class, 'destroy'])->name('page.destroy');
+        Route::get('research-page/{research_page}/edit', [ResearchPageController::class, 'edit'])->whereNumber('research_page')->name('page.edit');
+        Route::put('research-page/{research_page}', [ResearchPageController::class, 'update'])->name('page.update');
+        Route::delete('research-page/{research_page}', [ResearchPageController::class, 'destroy'])->name('page.destroy');
          Route::post('research-page/check-slug', [ResearchPageController::class, 'checkSlug'])->name('research.checkSlug');
     });
 

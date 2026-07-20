@@ -1,15 +1,16 @@
 <?php
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\ServiceProvider;
-use App\Models\ResearchProject;
-use App\Models\IndustryService;
-use App\Models\ResearchPage;
-use App\Models\Lab;
 use App\Models\AcademicCategory;
+use App\Models\IndustryService;
+use App\Models\Lab;
+use App\Models\Notice;
+use App\Models\ResearchPage;
+use App\Models\ResearchProject;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
-
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,9 +21,6 @@ class AppServiceProvider extends ServiceProvider
     {
         //
     }
-
-
-
 
     /**
      * Bootstrap any application services.
@@ -53,41 +51,50 @@ class AppServiceProvider extends ServiceProvider
             return false;
         });
 
-         View::composer('frontend.include.header', function ($view) {
+        View::composer(['frontend.include.header', 'frontend.modules.home.index', 'frontend.modules.about.faq', 'frontend.modules.about.prospective_student'], function ($view) {
 
-          $view->with([
+            $view->with([
 
-            // Research Projects
-            'researches' => ResearchProject::select('id', 'title', 'slug')
-                ->orderBy('title')
-                ->get(),
+                // Research Projects
+                'researches'       => ResearchProject::select('id', 'title', 'slug')
+                    ->orderBy('title')
+                    ->get(),
 
-            // Research Custom Pages
-            'research_page' => ResearchPage::where('status', 1)
-                ->orderBy('menu_title')
-                ->get(),
+                // Research Custom Pages
+                'research_page'    => ResearchPage::where('status', 1)
+                    ->orderBy('menu_title')
+                    ->get(),
 
-            // Lab Pages
-            'lab_pages' => Lab::select('id', 'name')
-                ->orderBy('name')
-                ->get(),
+                // Lab Pages
+                'lab_pages'        => Lab::select('id', 'name')
+                    ->orderBy('name')
+                    ->get(),
 
-                 'industry_service' => IndustryService::select('id', 'slug', 'title')
-                ->orderBy('title')
-                ->get(),
+                'industry_service' => IndustryService::select('id', 'slug', 'title')
+                    ->orderBy('title')
+                    ->get(),
 
-          'academicCats' => AcademicCategory::with([
-        'academics' => function ($q) {
-            $q->whereNull('deleted_at')   // Academic uses SoftDeletes
-              ->orderBy('name');
+                'academicCats'     => AcademicCategory::with([
+                    'academics' => function ($q) {
+                        $q->whereNull('deleted_at') // Academic uses SoftDeletes
+                            ->orderBy('name');
+                    },
+                ])
+                    ->orderBy('title')
+                    ->get(),
+
+                // Latest 10 Notices for Header Marquee
+                'headerNotices'    => Notice::latest()->take(10)->get(),
+
+            ]);
+
+        });
+
+        //froce https in production
+        if (request()->header('x-forwarded-proto') == 'https') {
+            \URL::forceScheme('https');
         }
-    ])
-    ->orderBy('title')
-    ->get(),
 
-
-        ]);
-
-     });
+        Schema::defaultStringLength(191);
     }
 }

@@ -31,7 +31,8 @@
         {{-- Column presets --}}
         @foreach($abilities as $ab)
           <button type="button" class="btn btn-outline-secondary btn-sm js-col-toggle" data-col="{{ $ab }}">
-            All {{ $labels[$ab] ?? ucfirst($ab) }}
+             {!! $labels[$ab] ?? ucfirst($ab) !!} All
+
           </button>
         @endforeach
       </div>
@@ -44,7 +45,8 @@
           <tr>
             <th style="min-width:280px">Permission (Module → Name)</th>
             @foreach ($abilities as $ab)
-              <th class="text-center" style="width:110px">{{ $labels[$ab] ?? ucfirst($ab) }}</th>
+              <th class="text-center" style="width:110px">{!! $labels[$ab] ?? ucfirst($ab) !!}
+</th>
             @endforeach
           </tr>
         </thead>

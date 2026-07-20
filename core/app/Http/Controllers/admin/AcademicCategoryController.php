@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
@@ -7,7 +6,6 @@ use App\Models\AcademicCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
 
 class AcademicCategoryController extends Controller
 {
@@ -18,7 +16,7 @@ class AcademicCategoryController extends Controller
 
     public function listAjax(Request $request)
     {
-        $columns   = ['id', 'title', 'slug', 'image', 'description', 'status'];
+        $columns   = ['id', 'title', 'slug', 'image', 'icon', 'short_description', 'description', 'status'];
         $draw      = (int) $request->input('draw');
         $start     = (int) $request->input('start', 0);
         $length    = (int) $request->input('length', 10);
@@ -26,9 +24,8 @@ class AcademicCategoryController extends Controller
         $orderDir  = strtolower($request->input('order.0.dir', 'desc')) === 'asc' ? 'asc' : 'desc';
         $searchVal = trim($request->input('search.value', ''));
 
-        // base query
         $base = AcademicCategory::query()
-            ->select(['id', 'title', 'slug', 'image', 'description', 'status']);
+            ->select(['id', 'title', 'slug', 'image', 'icon', 'short_description', 'description', 'status']);
 
         $total = (clone $base)->count();
 
@@ -37,7 +34,8 @@ class AcademicCategoryController extends Controller
             $base->where(function ($q) use ($searchVal) {
                 $q->where('title', 'like', "%{$searchVal}%")
                     ->orWhere('slug', 'like', "%{$searchVal}%")
-                    ->orWhere('description', 'like', "%{$searchVal}%");
+                    ->orWhere('description', 'like', "%{$searchVal}%")
+                    ->orWhere('short_description', 'like', "%{$searchVal}%");
             });
         }
 
@@ -52,22 +50,31 @@ class AcademicCategoryController extends Controller
         foreach ($rows as $category) {
             $titleCol = '<strong>' . e($category->title) . '</strong><br>';
 
-            $slug  = e($category->slug ?? '—');
+            $slug     = e($category->slug ?? '—');
+            
             $imageCol = '—';
-            if (!empty($category->image)) {
+            if (! empty($category->image)) {
                 $imageUrl = function_exists('image') ? image($category->image) : asset($category->image);
-                $imageCol = '<img src="' . e($imageUrl) . '" alt="' . e($category->name) . '" class="w-50-px h-50-px object-fit-cover">';
+                $imageCol = '<img src="' . e($imageUrl) . '" alt="' . e($category->title) . '" class="w-50-px h-50-px object-fit-cover">';
+            }
+
+            $iconCol = '—';
+            if (! empty($category->icon)) {
+                $iconUrl = function_exists('image') ? image($category->icon) : asset($category->icon);
+                $iconCol = '<img src="' . e($iconUrl) . '" alt="' . e($category->title) . '" class="w-50-px h-50-px object-fit-contain">';
             }
 
             $description = $category->description
-                ? e(strip_tags($category->description))
+                ? \Illuminate\Support\Str::limit(e(strip_tags($category->description)), 50)
                 : '—';
 
+            $shortDesc = $category->short_description
+                ? \Illuminate\Support\Str::limit(e(strip_tags($category->short_description)), 50)
+                : '—';
 
             $status = $category->status
                 ? '<span class="badge text-sm fw-semibold bg-dark-success-gradient px-20 py-9 radius-4 text-white">Active</span>'
                 : '<span class="badge text-sm fw-semibold bg-dark-warning-gradient px-20 py-9 radius-4 text-white">Inactive</span>';
-
 
             $editUrl   = route('category.edit', $category);
             $deleteUrl = route('category.destroy', $category);
@@ -95,6 +102,8 @@ class AcademicCategoryController extends Controller
                 $titleCol,
                 $slug,
                 $imageCol,
+                $iconCol,
+                $shortDesc,
                 $description,
                 $status,
                 $actions,
@@ -119,11 +128,13 @@ class AcademicCategoryController extends Controller
     {
         // 1. Validate Request
         $validated = $request->validate([
-            'title'       => 'required|string|max:191',
-            'slug'        => 'nullable|string|max:191',
-            'image'       => 'nullable|image|mimes:jpg,png,jpeg',
-            'description' => 'nullable|string',
-            'status'   => 'nullable|boolean',
+            'title'             => 'required|string|max:191',
+            'slug'              => 'nullable|string|max:191',
+            'image'             => 'nullable|image|mimes:jpg,png,jpeg',
+            'icon'              => 'nullable|image|mimes:jpg,png,jpeg,svg,gif,webp|max:2048',
+            'description'       => 'nullable|string',
+            'short_description' => 'nullable|string',
+            'status'            => 'nullable|boolean',
         ]);
 
         $imagePath = null;
@@ -131,26 +142,31 @@ class AcademicCategoryController extends Controller
             $imagePath = uploadImage($request->file('image'), 'academic-category/images');
         }
 
-
+        $iconPath = null;
+        if ($request->hasFile('icon')) {
+            $iconPath = uploadImage($request->file('icon'), 'academic-category/icons');
+        }
 
         // 2. Create slug
-        $slug = !empty($validated['slug'])
+        $slug = ! empty($validated['slug'])
             ? Str::slug($validated['slug'])
             : Str::slug($validated['title']);
 
         // 3. Ensure slug is unique
         $baseSlug = $slug;
-        $i = 1;
+        $i        = 1;
         while (AcademicCategory::where('slug', $slug)->exists()) {
             $slug = $baseSlug . '-' . $i++;
         }
 
         // 4. Save category
-        $category = new AcademicCategory();
+        $category              = new AcademicCategory();
         $category->title       = $validated['title'];
         $category->slug        = $slug;
         $category->image       = $imagePath ?? null;
+        $category->icon        = $iconPath ?? null;
         $category->description = $validated['description'] ?? null;
+        $category->short_description = $validated['short_description'] ?? null;
         $category->status      = $validated['status'] ?? 0;
 
         $category->save();
@@ -176,29 +192,28 @@ class AcademicCategoryController extends Controller
         return view('backend.modules.academics.categories.edit', compact('category'));
     }
 
-
     public function update(Request $request, AcademicCategory $category)
     {
         // 1. Validate request
         $validated = $request->validate([
-            'title'       => 'required|string|max:191',
-            'slug'        => 'nullable|string|max:191',
-            'image'       => 'nullable|image|mimes:jpg,png,jpeg',
-            'description' => 'nullable',
-            'status'   => 'nullable',
+            'title'             => 'required|string|max:191',
+            'slug'              => 'nullable|string|max:191',
+            'image'             => 'nullable|image|mimes:jpg,png,jpeg',
+            'icon'              => 'nullable|image|mimes:jpg,png,jpeg,svg,gif,webp|max:2048',
+            'description'       => 'nullable',
+            'short_description' => 'nullable',
+            'status'            => 'nullable',
         ]);
 
         // Build slug
-        $slugSource = !empty($validated['slug']) ? $validated['slug'] : ($validated['title'] ?? $category->title);
-        $slug = Str::slug($slugSource);
-
+        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : ($validated['title'] ?? $category->title);
+        $slug       = Str::slug($slugSource);
 
         $baseSlug = $slug;
-        $i = 1;
+        $i        = 1;
         while (AcademicCategory::where('slug', $slug)->where('id', '!=', $category->id)->exists()) {
             $slug = $baseSlug . '-' . $i++;
         }
-
 
         if ($request->hasFile('image')) {
             if ($category->image) {
@@ -207,9 +222,17 @@ class AcademicCategoryController extends Controller
             $category->image = uploadImage($request->file('image'), 'academic-category/images');
         }
 
+        if ($request->hasFile('icon')) {
+            if ($category->icon) {
+                Storage::delete($category->icon);
+            }
+            $category->icon = uploadImage($request->file('icon'), 'academic-category/icons');
+        }
+
         $category->title       = $validated['title'] ?? $category->title;
         $category->slug        = $slug;
         $category->description = $validated['description'] ?? $category->description;
+        $category->short_description = $validated['short_description'] ?? $category->short_description;
         $category->status      = $request->boolean('status');
 
         $category->save();
@@ -226,9 +249,21 @@ class AcademicCategoryController extends Controller
         return redirect()->route('category.index')->with('success', 'Category updated.');
     }
 
-
     public function destroy(AcademicCategory $category)
     {
+        // Check if any academics are attached to this category
+        $academicCount = $category->academics()->count();
+
+        if ($academicCount > 0) {
+            if (request()->ajax() || request()->wantsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'msg'    => "Cannot delete: {$academicCount} academic item(s) are attached to this category. Remove them first.",
+                ], 409);
+            }
+            return back()->with('error', "Cannot delete: {$academicCount} academic item(s) are attached to this category.");
+        }
+
         $category->delete();
 
         if (request()->ajax() || request()->wantsJson()) {

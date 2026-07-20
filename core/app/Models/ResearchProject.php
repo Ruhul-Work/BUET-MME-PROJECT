@@ -1,15 +1,12 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ResearchProject extends Model
 {
-    use SoftDeletes;
 
-    protected $table = 'research_projects';
+    protected $table    = 'research_projects';
     protected $fillable = [
         'title',
         'slug',
@@ -18,7 +15,7 @@ class ResearchProject extends Model
         'future_works',
         'specialised_equipment',
         'description',
-        'image'
+        'image',
     ];
 
     public function faculty()

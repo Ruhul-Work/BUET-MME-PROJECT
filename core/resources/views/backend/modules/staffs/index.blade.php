@@ -8,7 +8,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
         <div>
             <h6 class="fw-semibold mb-0">Support Officers & Staff List</h6>
-            <p class="text-muted m-0">Manage MME Staffs </p>
+            <p class="text-muted m-0">Manage MME Officers & Staffs </p>
         </div>
         <ul class="d-flex align-items-center gap-2">
             <li class="fw-medium">
@@ -17,7 +17,7 @@
                 </a>
             </li>
             <li>-</li>
-            <li class="fw-medium">Staffs</li>
+            <li class="fw-medium">Officers & Staffs</li>
         </ul>
     </div>
 
@@ -35,7 +35,7 @@
 
                 @perm('staff.store')
                     <a href="{{ route('staff.create') }}" class="d-flex btn btn-primary btn-sm px-12 py-8 radius-8">
-                        <iconify-icon icon="ic:baseline-plus" class="text-xl"></iconify-icon>Add Staff
+                        <iconify-icon icon="ic:baseline-plus" class="text-xl"></iconify-icon>Add Officer & Staff
                     </a>
                 @endperm
             </div>
@@ -52,6 +52,7 @@
                             </div>
                         </th>
                         <th>Name</th>
+                        <th>Type</th>
                         <th>Education</th>
                         <th>Designation</th>
                         <th>Phone</th>

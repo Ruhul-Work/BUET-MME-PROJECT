@@ -116,9 +116,15 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('people.staff') }}"
-                                    class="{{ request()->routeIs('people.staff') ? 'active' : '' }}">
-                                    Support Officers & Staff
+                                <a href="{{ route('people.support_officers') }}"
+                                    class="{{ request()->routeIs('people.support_officers') ? 'active' : '' }}">
+                                    Support Officers
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('people.support_staff') }}"
+                                    class="{{ request()->routeIs('people.support_staff') ? 'active' : '' }}">
+                                    Support Staff
                                 </a>
                             </li>
                             <li>
@@ -182,6 +188,19 @@
                             </ul>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-ticker-bar">
+            <div class="container th-container4">
+                <div class="ticker-wrapper d-flex align-items-center">
+                    <span class="ticker-title"><i class="fa-solid fa-bullhorn me-2"></i>Notice:</span>
+                    <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" class="ticker-marquee">
+                        Welcome to the Department of Materials and Metallurgical Engineering (MME), BUET. •
+                        @foreach($headerNotices as $notice)
+                            {{ $notice->title }} •
+                        @endforeach
+                    </marquee>
                 </div>
             </div>
         </div>
@@ -277,7 +296,7 @@
                                             </li>
 
                                             <li class="menu-item-has-children">
-                                                <a href="#">ACADEMIC</a>
+                                                <a href="#">ACADEMICS</a>
 
                                                 <ul class="sub-menu">
                                                     @foreach ($academicCats as $cat)
@@ -364,9 +383,12 @@
                                                     <li><a class="{{ request()->routeIs('people.faculty') ? 'active' : '' }}"
                                                             href="{{ route('people.faculty') }}">Faculty Members</a>
                                                     </li>
-                                                    <li><a class="{{ request()->routeIs('people.staff') ? 'active' : '' }}"
-                                                            href="{{ route('people.staff') }}">Support Officers &
-                                                            Staff</a></li>
+                                                    <li><a class="{{ request()->routeIs('people.support_officers') ? 'active' : '' }}"
+                                                            href="{{ route('people.support_officers') }}">Support Officers</a>
+                                                    </li>
+                                                    <li><a class="{{ request()->routeIs('people.support_staff') ? 'active' : '' }}"
+                                                            href="{{ route('people.support_staff') }}">Support Staff</a>
+                                                    </li>
                                                     <li><a class="{{ request()->routeIs('people.role') ? 'active' : '' }}"
                                                             href="{{ route('people.role') }}">Roles and
                                                             Responsibilities</a></li>

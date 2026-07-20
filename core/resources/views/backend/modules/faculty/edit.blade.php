@@ -92,9 +92,13 @@
                     <div class="col-md-6 mb-20">
                         <label class="form-label text-sm mb-8">Designation <span class="text-danger">*</span></label>
                         <select name="faculty_designation_id" id="designation" class="form-control">
-                            <option value="{{ $faculty->faculty_designation_id }}" selected>{{ $faculty->designation->designation_name }}
-                            </option>
-
+                            <option value="">-- Select Designation --</option>
+                            @foreach ($designations as $designation)
+                                <option value="{{ $designation->id }}"
+                                    {{ old('faculty_designation_id', $faculty->faculty_designation_id) == $designation->id ? 'selected' : '' }}>
+                                    {{ $designation->designation_name }}
+                                </option>
+                            @endforeach
                         </select>
                         <div class="invalid-feedback d-block name-error" style="display:none"></div>
                     </div>
@@ -183,9 +187,8 @@
                         @enderror
                     </div>
 
-
                     {{-- image --}}
-                    <div class="col-12 mb-20">
+                    <div class="col-md-6 mb-20">
                         <label class="form-label text-sm mb-8">Image</label>
                         <input type="file" name="image" id="imageInput"
                             class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
@@ -205,7 +208,66 @@
                             @endif
                         </div>
 
-                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
+                        <div class="form-text small">Allowed: jpg, png, jpeg (size:400px*530px). Max size depends on server config (e.g. 4MB).
+                        </div>
+                    </div>
+
+                    {{-- Social Media Links --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Facebook URL</label>
+                        <input type="url" name="facebook"
+                            class="form-control radius-8 @error('facebook') is-invalid @enderror" placeholder="e.g. https://facebook.com/username"
+                            value="{{ old('facebook', $faculty->facebook) }}">
+                        @error('facebook')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">LinkedIn URL</label>
+                        <input type="url" name="linkedin"
+                            class="form-control radius-8 @error('linkedin') is-invalid @enderror" placeholder="e.g. https://linkedin.com/in/username"
+                            value="{{ old('linkedin', $faculty->linkedin) }}">
+                        @error('linkedin')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Google Scholar URL</label>
+                        <input type="url" name="google_scholar"
+                            class="form-control radius-8 @error('google_scholar') is-invalid @enderror" placeholder="e.g. https://scholar.google.com/citations?user=..."
+                            value="{{ old('google_scholar', $faculty->google_scholar) }}">
+                        @error('google_scholar')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">ResearchGate URL</label>
+                        <input type="url" name="researchgate"
+                            class="form-control radius-8 @error('researchgate') is-invalid @enderror" placeholder="e.g. https://researchgate.net/profile/username"
+                            value="{{ old('researchgate', $faculty->researchgate) }}">
+                        @error('researchgate')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Sort Order</label>
+                        <input type="number" name="sort_order"
+                            class="form-control radius-8 @error('sort_order') is-invalid @enderror" placeholder="e.g. 1"
+                            value="{{ old('sort_order', $faculty->sort_order) }}">
+                        @error('sort_order')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Status</label>
+                        <div class="form-switch switch-purple d-flex align-items-center gap-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="on_leave" name="on_leave" value="1" {{ old('on_leave', $faculty->on_leave) ? 'checked' : '' }}>
+                            <label class="form-check-label line-height-1 fw-medium text-secondary-light" for="on_leave">On Leave</label>
                         </div>
                     </div>
                 </div>

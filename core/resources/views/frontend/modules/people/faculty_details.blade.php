@@ -30,43 +30,71 @@
             <div class="row gy-40">
                 <div class="col-xl-9 col-lg-8">
                     <div class="row">
-                        <div class="col-xl-4 col-md-5 position-relative">
-                            <div class="th-team team-author">
-                                <div class="box-img">
-                                    <img src="{{ asset($faculty->image) }}" alt="Team">
-                                </div>
-                                <div class="box-content">
-                                    <h3 class="box-title"><a href="teacher.html">{{ $faculty->name }}</a></h3>
-                                    <span class="box-desig">
-                                        {{ optional($faculty->designation)->designation_name ?? '-' }}</span>
-                                </div>
-                                <div class="team-info-list">
-                                    <div class="info-box">
-                                        <h3 class="box-title">Phone Number:</h3>
-                                        <p class="box-text">
-                                            <a href="#" class="box-link">{{ $faculty->phone }}</a>
-                                        </p>
+                        <div class="col-12">
+                            <section class="chancellor-area border p-4 position-relative mb-4">
+                                <div class="row align-items-center justify-content-between">
+                                    <div class="col-xl-5">
+                                        <div class="head-thumb">
+                                            <img src="{{ asset($faculty->image) }}" alt="{{ $faculty->name }}">
+                                            <div class="ripple-shape style2">
+                                                <span class="ripple-1"></span>
+                                                <span class="ripple-2"></span>
+                                                <span class="ripple-3"></span>
+                                                <span class="ripple-4"></span>
+                                                <span class="ripple-5"></span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="info-box">
-                                        <h3 class="box-title">Office:</h3>
-                                        <p class="box-text">{{ $faculty->address }}</p>
-                                    </div>
-                                    <div class="info-box">
-                                        <h3 class="box-title">Email Address:</h3>
-                                        <p class="box-text">
-                                            <a href="mailto:{{ $faculty->email }}"
-                                                class="box-link">{{ $faculty->email }}</a>
-                                        </p>
-                                    </div>
-                                    <!--<div class="info-box">-->
-                                    <!--    <h3 class="box-title">Research Interest:</h3>-->
-                                    <!--    <p class="box-text">{!! $faculty->research_interest ?? '—' !!}</p>-->
-                                    <!--</div>-->
+                                    <div class="col-xl-7">
+                                        <div class="chancellor-titlebox title-area">
+                                            <span class="sub-title text-anim">
+                                                {{ optional($faculty->designation)->designation_name ?? '-' }}
+                                            </span>
 
+                                            <h2 class="sec-title text-anim2">
+                                                {{ $faculty->name }}
+                                            </h2>
+
+                                            {{-- <span class="hod-designation text-anim3">
+                                                {{ optional($faculty->designation)->designation_name }}
+                                            </span> --}}
+
+                                            <ul class="hod-details wow fadeInUp" data-wow-delay=".4s">
+                                                <li>
+                                                    <span class="detail-label">Qualification:</span>
+                                                    <span class="detail-value">{{ $faculty->education ?? '—' }}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="detail-label">Office:</span>
+                                                    <span class="detail-value">{{ $faculty->address ?? '—' }}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="detail-label">Phone:</span>
+                                                    <span class="detail-value">{{ $faculty->phone ?? '—' }}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="detail-label">Email:</span>
+                                                    <span class="detail-value">
+                                                        @if (!empty($faculty->email))
+                                                            <a href="mailto:{{ $faculty->email }}">{{ $faculty->email }}</a>
+                                                        @else
+                                                            —
+                                                        @endif
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                             <div class="hod-research">
+                                                <span class="research-label">Research Interest</span>
+                                                <p class="research-text">{!! $faculty->research_interest ?? '—' !!}</p>
+
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+                            </section>
                         </div>
-                        <div class="col-xl-8 col-md-7">
+
+                        <div class="col-12">
                             <div class="about-card ">
 
                                 <!-- Nav Tabs -->
@@ -150,9 +178,49 @@
 
                             .tab-content {
                                 background: #fcffff;
+                            }
 
+                            /* ---------- HOD Details from Faculty list ---------- */
+                            .hod-details {
+                                list-style: none;
+                                padding: 0;
+                                margin: 0 0 25px;
+                                border-top: 1px solid #efefef;
+                                border-bottom: 1px solid #efefef;
+                            }
 
+                            .hod-details li {
+                                padding: 8px 0;
+                                display: flex;
+                                justify-content: space-between;
+                                border-bottom: 1px dashed #e8e8e8;
+                            }
 
+                            .hod-details li:last-child {
+                                border-bottom: none;
+                            }
+
+                            .detail-label {
+                                font-weight: 600;
+                                color: #333;
+                                flex-shrink: 0;
+                                font-size: 1rem;
+                            }
+
+                            .detail-value {
+                                text-align: right;
+                                color: #555;
+                                font-size: 1rem;
+                            }
+
+                            .detail-value a {
+                                color: #007bff;
+                                font-weight: 500;
+                                text-decoration: none;
+                            }
+
+                            .detail-value a:hover {
+                                text-decoration: underline;
                             }
                         </style>
                     </div>
@@ -176,8 +244,13 @@
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
                                 <li>
-                                    <a class="{{ request()->routeIs('people.staff') ? 'active' : '' }}"
-                                        href="{{ route('people.staff') }}"> Support Officers & Staff</a>
+                                    <a class="{{ request()->routeIs('people.support_officers') ? 'active' : '' }}"
+                                        href="{{ route('people.support_officers') }}"> Support Officers</a>
+                                    <span><i class="ri-arrow-right-double-line"></i></span>
+                                </li>
+                                <li>
+                                    <a class="{{ request()->routeIs('people.support_staff') ? 'active' : '' }}"
+                                        href="{{ route('people.support_staff') }}"> Support Staff</a>
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
 
@@ -185,7 +258,7 @@
                         </div>
 
 
-                        <div class="widget widget_banner  "
+                        <!-- <div class="widget widget_banner  "
                             data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
                             data-opacity="8">
                             <div class="widget-banner text-center">
@@ -197,7 +270,7 @@
                                 <a class="link" href="tel:+880255666000">+880 25566 6000</a>
                                 <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                             </div>
-                        </div>
+                        </div> -->
                     </aside>
                 </div>
             </div>

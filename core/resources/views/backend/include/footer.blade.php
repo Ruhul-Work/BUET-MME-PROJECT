@@ -68,6 +68,7 @@
 </script>
 <script src="{{ asset('theme/admin/assets/plugins/fileupload/spartan-multi-image-picker-min.js') }}"
     type="text/javascript"></script>
+     
 
 
 

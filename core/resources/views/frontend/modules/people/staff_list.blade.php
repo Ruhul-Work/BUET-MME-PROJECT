@@ -1,7 +1,7 @@
 @extends('frontend.layouts.master')
 
 @section('meta')
-    MME-BUET | Support Officers & Staff
+    MME-BUET | {{ $pageTitle ?? 'Support Officers & Staff' }}
 @endsection
 
 @section('content')
@@ -14,10 +14,10 @@
             <div class="row">
                 <div class="col-xxl-12">
                     <div class="breadcumb-content">
-                        <h1 class="breadcumb-title">Support Officers & Staff</h1>
+                        <h1 class="breadcumb-title">{{ $pageTitle ?? 'Support Officers & Staff' }}</h1>
                         <ul class="breadcumb-menu">
                             <li><a href="{{ route('index') }}">Home</a></li>
-                            <li>Support Officers & Staff</li>
+                            <li>{{ $pageTitle ?? 'Support Officers & Staff' }}</li>
                         </ul>
                     </div>
                 </div>
@@ -72,11 +72,18 @@
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
                                 <li>
-                                    <a class="{{ request()->routeIs('people.role') ? 'active' : '' }}" href="{{ route('people.role') }}"> Roles and Responsibilities</a>
+                                    <a class="{{ request()->routeIs('people.role') ? 'active' : '' }}"
+                                        href="{{ route('people.role') }}"> Roles and Responsibilities</a>
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
                                 <li>
-                                    <a class="{{ request()->routeIs('people.staff') ? 'active' : '' }}" href="{{ route('people.staff') }}"> Support Officers & Staff</a>
+                                    <a class="{{ request()->routeIs('people.support_officers') ? 'active' : '' }}"
+                                        href="{{ route('people.support_officers') }}"> Support Officers</a>
+                                    <span><i class="ri-arrow-right-double-line"></i></span>
+                                </li>
+                                <li>
+                                    <a class="{{ request()->routeIs('people.support_staff') ? 'active' : '' }}"
+                                        href="{{ route('people.support_staff') }}"> Support Staff</a>
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
 
@@ -84,7 +91,7 @@
                         </div>
 
 
-                        <div class="widget widget_banner  "
+                        <!-- <div class="widget widget_banner  "
                             data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
                             data-opacity="8">
                             <div class="widget-banner text-center">
@@ -96,7 +103,7 @@
                                 <a class="link" href="tel:+880255666000">+880 25566 6000</a>
                                 <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                             </div>
-                        </div>
+                        </div> -->
                     </aside>
                 </div>
             </div>

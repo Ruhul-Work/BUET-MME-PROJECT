@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/fontawesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/magnific-popup.min.css') }}">
     <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/swiper-bundle.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('theme/frontend/assets/css/custom.css') }}">
 
 </head>

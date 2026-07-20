@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Academic extends Model
 {
-    use SoftDeletes;
+    // use SoftDeletes;
 
     protected $table = 'academics';
 
@@ -18,7 +18,6 @@ class Academic extends Model
         // 'courses',
         'image',
         'syllabus',
-
         'credits',
         'pre_requisites',
     ];

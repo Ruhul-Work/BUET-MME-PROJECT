@@ -27,12 +27,34 @@
 
     <section class="th-blog-wrapper space-top space-extra2-bottom">
         <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="modern-filter-bar d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-3 shadow-sm border">
+                        <div class="d-flex align-items-center mb-3 mb-md-0 ms-md-3">
+                            <div class="icon-box bg-primary-teal text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="ri-download-cloud-fill fs-4"></i>
+                            </div>
+                            <h4 class="mb-0 text-dark-accent fs-5 fw-bold">Download Center</h4>
+                        </div>
+                        <div class="d-flex align-items-center me-md-3 bg-transparent rounded-pill px-4 py-1 custom-select-wrapper">
+                            <label for="categoryFilter" class="form-label mb-0 me-3 fw-medium text-muted text-nowrap"><i class="bi bi-funnel text-primary-teal"></i> Filter:</label>
+                            <select class="form-select border-0 bg-transparent custom-modern-select fw-semibold fs-6 py-1" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="row gy-30 gx-30">
 
                 {{-- ========================= --}}
-                {{-- LEFT : DOWNLOAD CONTENT --}}
+                {{-- DOWNLOAD CONTENT --}}
                 {{-- ========================= --}}
-                <div class="col-xl-9 col-lg-8">
+                <div class="col-12">
                     <div id="download-content">
 
                         {{-- DEFAULT LOAD (ALL DOWNLOADS) --}}
@@ -68,51 +90,6 @@
                     </div>
                 </div>
 
-                {{-- ========================= --}}
-                {{-- RIGHT : CATEGORY SIDEBAR --}}
-                {{-- ========================= --}}
-                <div class="col-xl-3 col-lg-4">
-                    <aside class="sidebar-area sidebar-sticky">
-
-                        <div class="widget widget_categories">
-                            <h3 class="widget_title">Category</h3>
-                            <ul>
-                                <li>
-                                    <a href="javascript:void(0)" class="category-link active" data-id="">
-                                        All
-                                    </a>
-                                    <span><i class="ri-arrow-right-double-line"></i></span>
-                                </li>
-
-                                @foreach ($categories as $category)
-                                    <li>
-                                        <a href="javascript:void(0)" class="category-link {{ request()->routeIs('downloads.filter') ? 'active' : '' }}" data-id="{{ $category->id }}">
-                                            {{ $category->name }}
-                                        </a>
-                                        <span><i class="ri-arrow-right-double-line"></i></span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-
-
-                        <div class="widget widget_banner  "
-                            data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
-                            data-opacity="8">
-                            <div class="widget-banner text-center">
-                                <h3 class="title">Need Help? We Are Here <br>To Help You</h3>
-                                <div class="logo">
-                                    <img src="{{ asset('theme/frontend/assets/img/logo/mme-logo.png') }}" alt="logo">
-                                </div>
-                                <h4 class="subtitle">You Get Online support</h4>
-                                <a class="link" href="tel:+880255666000">+880 25566 6000</a>
-                                <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
-                            </div>
-                        </div>
-
-                    </aside>
-                </div>
-
             </div>
         </div>
     </section>
@@ -144,12 +121,59 @@
             color: var(--color-dark-accent) !important;
         }
 
+        /* Modern Filter Bar Styling */
+        .modern-filter-bar {
+            border-radius: 50rem; /* Default pill shape for desktop */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .modern-filter-bar:hover {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+        }
+        .custom-select-wrapper {
+            transition: all 0.2s ease;
+            border: 1.5px solid var(--color-primary-teal) !important;
+            background-color: transparent !important;
+        }
+        .custom-select-wrapper:focus-within {
+            box-shadow: 0 0 0 0.25rem rgba(0, 128, 128, 0.15);
+        }
+        .custom-modern-select {
+            box-shadow: none !important;
+            cursor: pointer;
+            color: var(--color-dark-accent);
+            min-width: 250px; /* Wider professional look */
+        }
+        .custom-modern-select:focus {
+            background-color: transparent;
+        }
+
+        /* Responsive adjustments for mobile view */
+        @media (max-width: 767.98px) {
+            .modern-filter-bar {
+                border-radius: 1.25rem !important; /* Clean modern card radius on mobile */
+                padding: 1.25rem !important;
+            }
+            .custom-select-wrapper {
+                width: 100%;
+                justify-content: space-between;
+                padding-left: 1.25rem !important;
+                padding-right: 1.25rem !important;
+            }
+            .custom-modern-select {
+                min-width: unset !important;
+                flex-grow: 1;
+                width: auto;
+            }
+        }
+
         /* Section Card Styling */
         .section-card {
-            border-radius: 0.75rem;
+            border-radius: 1.25rem;
             /* Smoother, more modern rounded corners */
             overflow: hidden;
             /* Ensures header corners align with card */
+            border: 1px solid #f0f0f0 !important;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.04) !important;
         }
 
         /* List Item Styling */
@@ -183,6 +207,8 @@
             color: var(--color-dark-accent);
             border-color: var(--color-dark-accent);
             transition: all 0.2s ease;
+            padding: 0.25rem 0.75rem; /* Reduced height / thinner */
+            font-size: 0.85rem;
         }
 
         .download-btn:hover {
@@ -194,12 +220,9 @@
 
 @section('script')
     <script>
-        $(document).on('click', '.category-link', function() {
+        $(document).on('change', '#categoryFilter', function() {
 
-            $('.category-link').removeClass('active');
-            $(this).addClass('active');
-
-            let categoryId = $(this).data('id');
+            let categoryId = $(this).val();
 
             $.ajax({
                 url: "{{ route('downloads.filter') }}",

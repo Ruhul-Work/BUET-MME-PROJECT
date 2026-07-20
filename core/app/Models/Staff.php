@@ -11,8 +11,9 @@ class Staff extends Model
 
     protected $table = 'staff';
     protected $fillable = [
-        'id',
         'name',
+        'type',
+        'education',
         'designation',
         'phone',
         'image',

@@ -238,6 +238,9 @@ class UserController extends Controller
     {
         // নিজের অ্যাকাউন্ট ডিলিট ব্লক
         if ((int) $req->user()->id === (int) $user->id) {
+            if ($req->ajax() || $req->wantsJson()) {
+                return response()->json(['status' => 'error', 'msg' => 'You cannot delete your own account.'], 403);
+            }
             return back()->with('error', 'You cannot delete your own account.');
         }
 
@@ -256,6 +259,9 @@ class UserController extends Controller
             // cache bust
             PermCache::forgetUser((int) $user->id);
         });
+        if ($req->ajax() || $req->wantsJson()) {
+            return response()->json(['status' => 'success', 'msg' => 'User deleted successfully.', 'data_id' => $user->id]);
+        }
 
         return back()->with('success', 'User deleted successfully.');
     }

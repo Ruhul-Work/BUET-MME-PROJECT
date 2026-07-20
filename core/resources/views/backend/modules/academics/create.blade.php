@@ -110,22 +110,14 @@
                     </div>
 
                     {{-- image --}}
-                    <div class="col-12 mb-20">
+                    <div class="col-6 mb-20">
                         <label class="form-label text-sm mb-8">Image</label>
-                        <input type="file" name="image" id="imageInput"
-                            class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
+                        <div id="imageInput" class="@error('image') is-invalid @enderror"></div>
                         <div class="invalid-feedback d-block image-error"
                             style="{{ $errors->has('image') ? '' : 'display:none' }}">
                             {{ $errors->first('image') }}
                         </div>
-
-                        <div class="mt-2">
-                            <img id="imagePreview" src="#" alt="preview" class="d-none h-auto rounded"
-                                style="max-height:100px; object-fit:cover;">
-                        </div>
-
-                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
-                        </div>
+                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).</div>
                     </div>
 
 
@@ -170,27 +162,6 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <script>
         (function() {
-
-            // image preview
-            const imageInput = document.getElementById('imageInput');
-            const imagePreview = document.getElementById('imagePreview');
-
-            if (imageInput) {
-                imageInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) {
-                        imagePreview.src = '#';
-                        imagePreview.classList.add('d-none');
-                        return;
-                    }
-                    const reader = new FileReader();
-                    reader.onload = function(ev) {
-                        imagePreview.src = ev.target.result;
-                        imagePreview.classList.remove('d-none');
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
 
             function slugify(text) {
                 return text
@@ -351,6 +322,23 @@
 
     <script>
         $(document).ready(function() {
+            $("#imageInput").spartanMultiImagePicker({
+                fieldName: 'image',
+                maxCount: 1,
+                rowHeight: '180px',
+                groupClassName: 'col-md-12',
+                dropFileLabel: "Drop Here",
+                maxFileSize: 4 * 1024 * 1024,
+                onExtensionErr: function(index, file) {
+                    console.log(index, file, 'extension err');
+                    alert('Invalid file type. Allowed: jpg, jpeg, png');
+                },
+                onSizeErr: function(index, file) {
+                    console.log(index, file, 'file size too big');
+                    alert('File size too big! Max: 4MB');
+                }
+            });
+
             $('.js-s2-ajax').select2({
                 placeholder: "Select Category...",
                 allowClear: true,

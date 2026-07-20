@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Course extends Model
 {
-    use SoftDeletes;
+    // use SoftDeletes;
 
     protected $table = 'courses';
     protected $fillable = [

@@ -18,9 +18,9 @@
     </div>
 
     <div class="card">
-        <div class="card-header py-16 px-24 border-0">
+        <!-- <div class="card-header py-16 px-24 border-0">
             <h5 class="card-title mb-0">Staff Edit Form</h5>
-        </div>
+        </div> -->
 
         <div class="card-body p-24">
             <form id="staffEditForm" action="{{ route('staff.update', $staff->id) }}" method="post"
@@ -38,6 +38,21 @@
                         <div class="invalid-feedback d-block name-error"
                             style="{{ $errors->has('name') ? '' : 'display:none' }}">
                             {{ $errors->first('name') }}
+                        </div>
+                    </div>
+
+                    {{-- type --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Type <span class="text-danger">*</span></label>
+                        <select name="type" class="form-select radius-8 @error('type') is-invalid @enderror" required>
+                            <option value="officer"
+                                {{ old('type', $staff->type) === 'officer' ? 'selected' : '' }}>Officer</option>
+                            <option value="staff" {{ old('type', $staff->type) === 'staff' ? 'selected' : '' }}>Staff
+                            </option>
+                        </select>
+                        <div class="invalid-feedback d-block type-error"
+                            style="{{ $errors->has('type') ? '' : 'display:none' }}">
+                            {{ $errors->first('type') }}
                         </div>
                     </div>
 
@@ -98,8 +113,7 @@
                             @endif
                         </div>
 
-                        <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
-                        </div>
+                        <div class="form-text small">Allowed: jpg, png, jpeg. (size:400x530px). Max size: 2MB.</div>
                     </div>
                 </div>
 

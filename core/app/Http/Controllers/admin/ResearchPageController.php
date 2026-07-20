@@ -1,25 +1,24 @@
 <?php
-
 namespace App\Http\Controllers\admin;
+
 use App\Http\Controllers\Controller;
 use App\Models\ResearchPage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class ResearchPageController extends Controller
 {
 
-      public function index()
+    public function index()
     {
         return view('backend.modules.research_project.page_builder.index');
     }
 
     public function listAjax(Request $request)
     {
-        $columns   = ['id','menu_title','slug','page_title','description','status'];
+        $columns   = ['id', 'menu_title', 'slug', 'page_title', 'description', 'status'];
         $draw      = (int) $request->input('draw');
         $start     = (int) $request->input('start', 0);
         $length    = (int) $request->input('length', 10);
@@ -28,7 +27,7 @@ class ResearchPageController extends Controller
         $searchVal = trim($request->input('search.value', ''));
 
         $base = ResearchPage::query()
-            ->select(['id','menu_title','slug','page_title','description','status']);
+            ->select(['id', 'menu_title', 'slug', 'page_title', 'description', 'status']);
 
         $total = (clone $base)->count();
 
@@ -36,7 +35,7 @@ class ResearchPageController extends Controller
             $base->where(function ($q) use ($searchVal) {
                 $q->where('menu_title', 'like', "%{$searchVal}%")
                     ->orWhere('page_title', 'like', "%{$searchVal}%")
-                    ->orWhere('status','like', "%{$searchVal}%")
+                    ->orWhere('status', 'like', "%{$searchVal}%")
                     ->orWhere('description', 'like', "%{$searchVal}%");
             });
         }
@@ -51,15 +50,14 @@ class ResearchPageController extends Controller
         $data = [];
         foreach ($rows as $research_page) {
             // Title column (title + small meta)
-            $titleCol = '<strong>' . e($research_page->menu_title) . '</strong>';
-             $pageTitle = '<strong>' . e($research_page->page_title) . '</strong>';
-            $slug  = e($research_page->slug ?? '—');
+            $titleCol  = '<strong>' . e($research_page->menu_title) . '</strong>';
+            $pageTitle = '<strong>' . e($research_page->page_title) . '</strong>';
+            $slug      = e($research_page->slug ?? '—');
 
-$status = $research_page->status
+            $status = $research_page->status
                 ? '<span class="badge text-sm fw-semibold bg-dark-success-gradient px-20 py-9 radius-4 text-white">Active</span>'
                 : '<span class="badge text-sm fw-semibold bg-dark-warning-gradient px-20 py-9 radius-4 text-white">Inactive</span>';
-            $description  = Str::limit(strip_tags($research_page->description ?? ''), 50, '...');
-
+            $description = Str::limit(strip_tags($research_page->description ?? ''), 50, '...');
 
             // Routes
             $editUrl   = route('research.page.edit', $research_page->id);
@@ -102,7 +100,6 @@ $status = $research_page->status
         ]);
     }
 
-
     public function create()
     {
 
@@ -112,26 +109,23 @@ $status = $research_page->status
     public function store(Request $request)
     {
         $request->validate([
-            'menu_title'                 => 'required',
-            'slug'                  => 'nullable|unique:research_pages,slug',
-            'page_title'         => 'nullable',
-             'status'   => 'nullable|boolean',
-            'description'           => 'nullable',
-
+            'menu_title'  => 'required',
+            'slug'        => 'nullable|unique:research_pages,slug',
+            'page_title'  => 'nullable',
+            'status'      => 'nullable|boolean',
+            'description' => 'nullable',
 
         ]);
 
         // Create research first
-        $research_page = new ResearchPage();
-        $research_page->menu_title        = $request->menu_title;
-        $research_page->slug         = $request->slug ?: Str::slug($request->menu_title);
-        $research_page->page_title        = $request->page_title;
-         $research_page->status      = $validated['status'] ?? 0;
+        $research_page              = new ResearchPage();
+        $research_page->menu_title  = $request->menu_title;
+        $research_page->slug        = $request->slug ?: Str::slug($request->menu_title);
+        $research_page->page_title  = $request->page_title;
+        $research_page->status      = $validated['status'] ?? 1;
         $research_page->description = $request->description;
 
         $research_page->save();
-
-
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
@@ -149,16 +143,15 @@ $status = $research_page->status
         return view('backend.modules.research_project.page_builder.edit', compact('research_page'));
     }
 
-
     public function update(Request $request, $id)
     {
         $request->validate([
 
-            'menu_title'         => 'nullable',
-            'page_title'                 => 'nullable',
-            'slug'                  => 'nullable',
-            'status'               =>  'nullable',
-            'description'           => 'nullable',
+            'menu_title'  => 'nullable',
+            'page_title'  => 'nullable',
+            'slug'        => 'nullable',
+            'status'      => 'nullable',
+            'description' => 'nullable',
 
         ]);
 
@@ -169,10 +162,10 @@ $status = $research_page->status
         try {
             // Update basic fields
             $research_page->update([
-                'menu_title' => $request->input('menu_title'),
-                'page_title' => $request->input('page_title'),
-                'slug' => $request->input('slug'),
-                'status'=> $request->boolean('status'),
+                'menu_title'  => $request->input('menu_title'),
+                'page_title'  => $request->input('page_title'),
+                'slug'        => $request->input('slug'),
+                'status'      => $request->boolean('status'),
                 'description' => $request->input('description'),
             ]);
 
@@ -187,14 +180,14 @@ $status = $research_page->status
 
             return response()->json([
                 'success' => false,
-                'message' => 'Something went wrong while updating the research Page.'
+                'message' => 'Something went wrong while updating the research Page.',
             ], 500);
         }
     }
 
-
     public function destroy(Request $request, ResearchPage $research_page)
     {
+        
         $research_page->delete();
 
         if ($request->ajax()) {

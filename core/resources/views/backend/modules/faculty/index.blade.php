@@ -57,6 +57,8 @@
                         <!--<th>Office Address</th>-->
                         <th scope="col">Education</th>
                         <th scope="col">Designation</th>
+                        <th scope="col">Sort Order</th>
+                        <th scope="col">On Leave</th>
                         <th scope="col">Biography</th>
                         <th scope="col">Courses</th>
                         <th scope="col">Research Interest</th>

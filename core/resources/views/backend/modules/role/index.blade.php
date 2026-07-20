@@ -60,13 +60,13 @@
                                  name="items[{{ $role->id }}][{{ $p->id }}][{{ $ab }}]"
                                  value="0">
 
-                          <label class="form-check form-check-inline m-0">
+                          <label class=" form-check-inline m-0">
                             <input type="checkbox" class="form-check-input my-1"
                               name="items[{{ $role->id }}][{{ $p->id }}][{{ $ab }}]"
                               value="1"
                               {{-- pre-check: matrix[roleId][permissionId][ability] --}}
                               {{ data_get($matrix, $role->id.'.'.$p->id.'.'.$ab) ? 'checked' : '' }}>
-                            <span class="form-check-label mx-2">{{ $labels[$ab] ?? ucfirst($ab) }}</span>
+                            <span class="form-check-label mx-2">{!! $labels[$ab] ?? ucfirst($ab) !!}</span>
                           </label>
                         @endforeach
                       </div>

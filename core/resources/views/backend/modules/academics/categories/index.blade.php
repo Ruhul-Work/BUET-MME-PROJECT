@@ -54,7 +54,9 @@
 
                         <th>Title</th>
                         <th>Slug</th>
-                         <th>Image</th>
+                        <th>Image</th>
+                        <th>Icon</th>
+                        <th>Short Description</th>
                         <th>Description</th>
                         <th>Status</th>
 
@@ -120,6 +122,13 @@
                             Swal && Swal.fire({
                                 icon: 'warning',
                                 title: 'Blocked',
+                                text: msg
+                            });
+                        } else if (xhr.status === 409) {
+                            const msg = xhr.responseJSON?.msg || 'Cannot delete: Academic items are attached.';
+                            Swal && Swal.fire({
+                                icon: 'warning',
+                                title: 'Cannot Delete',
                                 text: msg
                             });
                         } else if (xhr.status === 403) {

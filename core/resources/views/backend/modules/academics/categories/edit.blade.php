@@ -56,7 +56,7 @@
                     </div>
 
                     {{-- image --}}
-                    <div class="col-12 mb-20">
+                    <div class="col-md-6 mb-20">
                         <label class="form-label text-sm mb-8">Image</label>
                         <input type="file" name="image" id="imageInput"
                             class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
@@ -78,6 +78,40 @@
 
                         <div class="form-text small">Allowed: jpg, png, jpeg. Max size depends on server config (e.g. 4MB).
                         </div>
+                    </div>
+
+                    {{-- icon --}}
+                    <div class="col-md-6 mb-20">
+                        <label class="form-label text-sm mb-8">Icon (Image)</label>
+                        <input type="file" name="icon" id="iconInput"
+                            class="form-control radius-8 @error('icon') is-invalid @enderror" accept="image/*">
+                        <div class="invalid-feedback d-block icon-error"
+                            style="{{ $errors->has('icon') ? '' : 'display:none' }}">
+                            {{ $errors->first('icon') }}
+                        </div>
+
+                        <div class="mt-2">
+                            @if (!empty($category->icon))
+                                <img id="iconPreview"
+                                    src="{{ function_exists('image') ? image($category->icon) : asset($category->icon) }}"
+                                    alt="preview" class="h-auto rounded" style="max-height:80px; object-fit:contain;">
+                            @else
+                                <img id="iconPreview" src="#" alt="preview" class="d-none h-auto rounded"
+                                    style="max-height:80px; object-fit:contain;">
+                            @endif
+                        </div>
+
+                        <div class="form-text small">Preferred format: SVG or PNG transparent.</div>
+                    </div>
+
+                    {{-- short description --}}
+                    <div class="col-12 mb-20">
+                        <label class="form-label text-sm mb-8">Short Description</label>
+                        <textarea name="short_description" rows="3"
+                            class="form-control radius-8 @error('short_description') is-invalid @enderror" placeholder="Brief summary for cards...">{{ old('short_description', $category->short_description) }}</textarea>
+                        @error('short_description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     {{-- Description --}}
@@ -141,6 +175,24 @@
                         if (imagePreview) {
                             imagePreview.src = ev.target.result;
                             imagePreview.classList.remove('d-none');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const iconInput = document.getElementById('iconInput');
+            const iconPreview = document.getElementById('iconPreview');
+
+            if (iconInput) {
+                iconInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        if (iconPreview) {
+                            iconPreview.src = ev.target.result;
+                            iconPreview.classList.remove('d-none');
                         }
                     };
                     reader.readAsDataURL(file);

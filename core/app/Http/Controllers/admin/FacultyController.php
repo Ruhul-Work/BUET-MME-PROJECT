@@ -33,7 +33,7 @@ class FacultyController extends Controller
 
         // base query
         $base = Faculty::query()
-            ->select(['id', 'name', 'email', 'phone', 'address', 'education', 'faculty_designation_id', 'biography', 'courses', 'research_interest', 'project', 'publication', 'image']);
+            ->select(['id', 'name', 'email', 'phone', 'address', 'education', 'faculty_designation_id', 'biography', 'courses', 'research_interest', 'project', 'publication', 'image', 'sort_order', 'on_leave']);
 
         $total = (clone $base)->count();
 
@@ -124,6 +124,8 @@ class FacultyController extends Controller
                 //  $address,
                 $education,
                 $designation,
+                $faculty->sort_order ?? 0,
+                $faculty->on_leave ? '<span class="badge text-sm fw-semibold bg-dark-danger-gradient px-12 py-6 radius-4 text-white">On Leave</span>' : '<span class="badge text-sm fw-semibold bg-dark-success-gradient px-12 py-6 radius-4 text-white">Active</span>',
                 $bioCol,
                 $courses,
                 $researchInterest,
@@ -166,6 +168,12 @@ class FacultyController extends Controller
             'project'           => 'nullable',
             'publication'       => 'nullable',
             'image'             => 'nullable|image|mimes:jpg,png,jpeg',
+            'facebook'          => 'nullable',
+            'linkedin'          => 'nullable',
+            'google_scholar'    => 'nullable',
+            'researchgate'      => 'nullable',
+            'on_leave'          => 'nullable|boolean',
+            'sort_order'        => 'nullable|numeric',
         ]);
 
         $faculty = DB::transaction(function () use ($validated, $request) {
@@ -187,6 +195,12 @@ class FacultyController extends Controller
             $faculty->project           = $validated['project'] ?? null;
             $faculty->publication       = $validated['publication'] ?? null;
             $faculty->image             = $imagePath ?? null;
+            $faculty->facebook          = $validated['facebook'] ?? null;
+            $faculty->linkedin          = $validated['linkedin'] ?? null;
+            $faculty->google_scholar    = $validated['google_scholar'] ?? null;
+            $faculty->researchgate      = $validated['researchgate'] ?? null;
+            $faculty->on_leave          = $request->has('on_leave') ? 1 : 0;
+            $faculty->sort_order        = $validated['sort_order'] ?? 0;
 
             if (!empty($validated['courses'])) {
                 $faculty->courses = json_encode(array_values($validated['courses']));
@@ -311,6 +325,12 @@ class FacultyController extends Controller
             'project'           => 'nullable',
             'publication'       => 'nullable',
             'image'             => 'nullable|mimes:jpg,png,jpeg',
+            'facebook'          => 'nullable',
+            'linkedin'          => 'nullable',
+            'google_scholar'    => 'nullable',
+            'researchgate'      => 'nullable',
+            'on_leave'          => 'nullable|boolean',
+            'sort_order'        => 'nullable|numeric',
         ]);
 
         $faculty = DB::transaction(function () use ($validated, $request, $faculty) {
@@ -338,6 +358,22 @@ class FacultyController extends Controller
             $faculty->research_interest = $validated['research_interest'] ?? $faculty->research_interest;
             $faculty->project           = $validated['project'] ?? $faculty->project;
             $faculty->publication       = $validated['publication'] ?? $faculty->publication;
+
+            // Social media fields: empty string submitted = intentionally cleared → save null
+            $faculty->facebook       = array_key_exists('facebook', $validated)
+                ? (empty($validated['facebook']) ? null : $validated['facebook'])
+                : $faculty->facebook;
+            $faculty->linkedin       = array_key_exists('linkedin', $validated)
+                ? (empty($validated['linkedin']) ? null : $validated['linkedin'])
+                : $faculty->linkedin;
+            $faculty->google_scholar = array_key_exists('google_scholar', $validated)
+                ? (empty($validated['google_scholar']) ? null : $validated['google_scholar'])
+                : $faculty->google_scholar;
+            $faculty->researchgate   = array_key_exists('researchgate', $validated)
+                ? (empty($validated['researchgate']) ? null : $validated['researchgate'])
+                : $faculty->researchgate;
+            $faculty->on_leave       = $request->has('on_leave') ? 1 : 0;
+            $faculty->sort_order     = $validated['sort_order'] ?? $faculty->sort_order;
 
 
             if (array_key_exists('courses', $validated)) {

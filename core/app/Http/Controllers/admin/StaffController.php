@@ -103,7 +103,7 @@ class StaffController extends Controller
 
     public function listAjax(Request $request)
     {
-        $columns   = ['id', 'name', 'education', 'designation', 'phone', 'image'];
+        $columns   = ['id', 'name', 'type', 'education', 'designation', 'phone', 'image'];
         $draw      = (int) $request->input('draw');
         $start     = (int) $request->input('start', 0);
         $length    = (int) $request->input('length', 10);
@@ -113,7 +113,7 @@ class StaffController extends Controller
 
         // base query
         $base = Staff::query()
-            ->select(['id', 'name', 'education', 'designation', 'phone', 'image']);
+            ->select(['id', 'name', 'type', 'education', 'designation', 'phone', 'image']);
 
         $total = (clone $base)->count();
 
@@ -121,6 +121,7 @@ class StaffController extends Controller
         if ($searchVal !== '') {
             $base->where(function ($q) use ($searchVal) {
                 $q->where('name', 'like', "%{$searchVal}%")
+                    ->orWhere('type', 'like', "%{$searchVal}%")
                     ->orWhere('designation', 'like', "%{$searchVal}%")
                     ->orWhere('phone', 'like', "%{$searchVal}%");
             });
@@ -136,6 +137,10 @@ class StaffController extends Controller
         $data = [];
         foreach ($rows as $staff) {
             $nameCol = '<strong>' . e($staff->name) . '</strong><br>';
+
+            $typeText = e(ucfirst((string) $staff->type));
+            $typeBadgeClass = ($staff->type === 'officer') ? 'bg-dark-info-gradient' : 'bg-dark-success-gradient';
+            $typeCol  = '<span class="badge text-sm fw-semibold ' . $typeBadgeClass . ' px-12 py-6 radius-4 text-white">' . $typeText . '</span>';
 
             $education  = e($staff->education ?? '—');
 
@@ -173,6 +178,7 @@ class StaffController extends Controller
             $data[] = [
                 $staff->id,
                 $nameCol,
+                $typeCol,
                 $education,
                 $designation,
                 $phoneCol,
@@ -199,6 +205,7 @@ class StaffController extends Controller
     {
         $validated = $request->validate([
             'name'        => 'nullable|string|max:191',
+            'type'        => 'required|in:officer,staff',
             'education'   => 'nullable|string|max:191',
             'designation' => 'nullable|string|max:191',
             'phone'       => 'nullable|string|max:50',
@@ -213,6 +220,7 @@ class StaffController extends Controller
         // 3. Create
         $staff = new Staff();
         $staff->name = $validated['name'];
+        $staff->type = $validated['type'];
         $staff->education = $validated['education'];
         $staff->designation = $validated['designation'];
         $staff->phone = $validated['phone'] ?? null;
@@ -246,6 +254,7 @@ class StaffController extends Controller
 
         $validated = $request->validate([
             'name'        => 'nullable|string|max:191',
+            'type'        => 'required|in:officer,staff',
             'education'   => 'nullable|string|max:191',
             'designation' => 'nullable|string|max:191',
             'phone'       => 'nullable|string|max:50',
@@ -271,6 +280,7 @@ class StaffController extends Controller
 
 
             $staff->name = $validated['name'];
+            $staff->type = $validated['type'];
             $staff->education = $validated['education'];
             $staff->designation = $validated['designation'];
             $staff->phone = $validated['phone'] ?? null;

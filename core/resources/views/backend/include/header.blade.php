@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <meta name="description">
-    <meta name="author" >
+    <meta name="author">
     <meta name="robots" content="noindex, nofollow">
     <link rel="shortcut icon" href="{{ image(get_option('icon')) }}" type="images/x-icon" />
     @yield('meta')
@@ -40,11 +40,14 @@
     <!-- Audio Player CSS -->
     <link rel="stylesheet" href="{{ asset('theme/admin/assets/css/lib/audioplayer.css') }}">
     <!-- Main CSS -->
-    <link rel="stylesheet" href="{{ asset('theme/admin/assets/css/style.css') }}?id={{rand(121,122233)}}">
+    <link rel="stylesheet" href="{{ asset('theme/admin/assets/css/style.css') }}?id={{ rand(121, 122233) }}">
 
     {{-- ajax data table css --}}
     {{-- <link rel="stylesheet" href="{{asset('theme/admin/assets/css/lib/ajaxdatatable/dataTables.bootstrap5.min.css')}}"> --}}
 
     {{-- select tow js --}}
-    <link rel="stylesheet" href="{{ asset('theme/admin/assets/js/lib/select2/css/select2.min.css') }}" ></link>
+    <link rel="stylesheet" href="{{ asset('theme/admin/assets/js/lib/select2/css/select2.min.css') }}">
+    </link>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
 </head>

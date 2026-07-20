@@ -19,7 +19,12 @@ class Faculty extends Model
         'faculty_designation_id',
         'research_interest',
         'image',
-
+        'facebook',
+        'linkedin',
+        'google_scholar',
+        'researchgate',
+        'on_leave',
+        'sort_order',
 
     ];
 

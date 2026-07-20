@@ -130,10 +130,9 @@
                     </div>
 
                     {{-- image --}}
-                    <div class="col-12 mb-20">
+                    <div class="col-6 mb-20">
                         <label class="form-label text-sm mb-8">Image</label>
-                        <input type="file" name="image" id="imageInput"
-                            class="form-control radius-8 @error('image') is-invalid @enderror" accept="image/*">
+                        <div id="imageInput" class="@error('image') is-invalid @enderror"></div>
                         <div class="invalid-feedback d-block image-error"
                             style="{{ $errors->has('image') ? '' : 'display:none' }}">
                             {{ $errors->first('image') }}
@@ -141,12 +140,10 @@
 
                         <div class="mt-2">
                             @if (!empty($academic->image))
-                                <img id="imagePreview"
+                                <div class="small text-muted mb-2">Current image</div>
+                                <img
                                     src="{{ function_exists('image') ? image($academic->image) : asset($academic->image) }}"
                                     alt="preview" class="h-auto rounded" style="max-height:160px; object-fit:cover;">
-                            @else
-                                <img id="imagePreview" src="#" alt="preview" class="d-none h-auto rounded"
-                                    style="max-height:160px; object-fit:cover;">
                             @endif
                         </div>
 
@@ -194,27 +191,6 @@
 
     <script>
         (function() {
-
-
-            // image preview - if user selects a new one replace preview
-            const imageInput = document.getElementById('imageInput');
-            const imagePreview = document.getElementById('imagePreview');
-
-            if (imageInput) {
-                imageInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = function(ev) {
-                        if (imagePreview) {
-                            imagePreview.src = ev.target.result;
-                            imagePreview.classList.remove('d-none');
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-
 
             function slugify(text) {
 
@@ -377,6 +353,23 @@
 
     <script>
         $(document).ready(function() {
+            $("#imageInput").spartanMultiImagePicker({
+                fieldName: 'image',
+                maxCount: 1,
+                rowHeight: '180px',
+                groupClassName: 'col-md-12',
+                dropFileLabel: "Drop Here",
+                maxFileSize: 4 * 1024 * 1024,
+                onExtensionErr: function(index, file) {
+                    console.log(index, file, 'extension err');
+                    alert('Invalid file type. Allowed: jpg, jpeg, png');
+                },
+                onSizeErr: function(index, file) {
+                    console.log(index, file, 'file size too big');
+                    alert('File size too big! Max: 4MB');
+                }
+            });
+
             $('.js-s2-ajax').select2({
                 placeholder: "Select subCategory...",
                 allowClear: true,

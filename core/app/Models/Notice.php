@@ -7,14 +7,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Notice extends Model
 {
-      use SoftDeletes;
+    //   use SoftDeletes;
 
     protected $table = 'notices';
     protected $guarded = [
         'id',
         'created_at',
         'updated_at',
-        'deleted_at',
+       
     ];
 
     public function noticeCategory()

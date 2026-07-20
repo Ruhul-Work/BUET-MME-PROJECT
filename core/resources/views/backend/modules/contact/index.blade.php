@@ -33,9 +33,9 @@
                     @include('backend.include.buttons')
                 </ul>
 
-                {{-- @perm('faculty.store')
-                    <a href="{{ route('faculty.create') }}" class="d-flex btn btn-primary btn-sm px-12 py-8 radius-8">
-                        <iconify-icon icon="ic:baseline-plus" class="text-xl"></iconify-icon>Add Faculty
+                {{-- @perm('contact.store')
+                    <a href="{{ route('contact.create') }}" class="d-flex btn btn-primary btn-sm px-12 py-8 radius-8">
+                        <iconify-icon icon="ic:baseline-plus" class="text-xl"></iconify-icon>Add Contact
                     </a>
                 @endperm --}}
             </div>

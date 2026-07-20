@@ -51,7 +51,7 @@
             <tr>
               <th style="min-width:260px">Permission (Module → Name)</th>
               @foreach ($abilities as $ab)
-                <th class="text-center">{{ $labels[$ab] ?? ucfirst($ab) }}</th>
+                <th class="text-center">{!! $labels[$ab] ?? ucfirst($ab) !!}</th>
               @endforeach
             </tr>
           </thead>
