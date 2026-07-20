@@ -48,7 +48,7 @@
                                         href="{{ route('news-events.details', Crypt::encrypt($event->id)) }}">{{ $event->title }}</a>
                                 </h3>
                                 <p class="box-text">
-                                    {!! Str::limit($event->description, 200) !!}
+                                    {!! clean(Str::limit($event->description, 200)) !!}
                                 </p>
 
                                 <div class="blog-meta">

@@ -156,7 +156,7 @@
                     <div class="col-12">
                         <label class="form-label">Academic Information</label>
                         <textarea name="syllabus" id="syllabus" rows="6" class="form-control @error('syllabus') is-invalid @enderror"
-                            placeholder="information...">{!! old('syllabus', $academic->syllabus) !!}</textarea>
+                            placeholder="information...">{!! clean(old('syllabus', $academic->syllabus)) !!}</textarea>
 
                         @error('syllabus')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -167,7 +167,7 @@
                     <div class="col-12">
                         <label class="form-label">Academic Description</label>
                         <textarea name="pre_requisites" id="pre_requisites" rows="6"
-                            class="form-control @error('pre_requisites') is-invalid @enderror" placeholder="Description">{!! old('pre_requisites', $academic->pre_requisites) !!}</textarea>
+                            class="form-control @error('pre_requisites') is-invalid @enderror" placeholder="Description">{!! clean(old('pre_requisites', $academic->pre_requisites)) !!}</textarea>
 
                         @error('pre_requisites')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -281,8 +281,8 @@
             const subcatSelect = document.getElementById('subcat-select');
 
             // old() (validation) fallback or existing academic values
-            const oldCategory = {!! json_encode(old('categories', $academic->categories ?? null)) !!};
-            const oldSubcat = {!! json_encode(old('sub_categories', $academic->sub_categories ?? null)) !!};
+            const oldCategory = {!! clean(json_encode(old('categories', $academic->categories ?? null))) !!};
+            const oldSubcat = {!! clean(json_encode(old('sub_categories', $academic->sub_categories ?? null))) !!};
 
             function resetSubcats() {
                 subcatSelect.innerHTML = '<option value="">Select Sub Category</option>';

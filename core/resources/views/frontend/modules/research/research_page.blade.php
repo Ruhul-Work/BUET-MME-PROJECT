@@ -53,28 +53,28 @@
                         <section class="research-block card-style">
                             <h2 class="block-title">Overview</h2>
                             <div class="block-content">
-                                {!! $research->description !!}
+                                {!! clean($research->description) !!}
                             </div>
                         </section>
 
                         <section class="research-block card-style">
                             <h2 class="block-title">Current Research</h2>
                             <div class="block-content">
-                                {!! $research->current_works !!}
+                                {!! clean($research->current_works) !!}
                             </div>
                         </section>
 
                         <section class="research-block accent-background mt-4">
                             <h2 class="block-title">Specialised Equipment & Facilities</h2>
                             <div class="block-content">
-                                {!! $research->specialised_equipment !!}
+                                {!! clean($research->specialised_equipment) !!}
                             </div>
                         </section>
 
                         <section class="research-block highlight-callout mt-4">
                             <h2 class="block-title">Future Directions</h2>
                             <div class="block-content">
-                                {!! $research->future_works !!}
+                                {!! clean($research->future_works) !!}
                             </div>
                         </section>
 

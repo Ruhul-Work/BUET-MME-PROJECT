@@ -85,7 +85,7 @@
                                             </ul>
                                              <div class="hod-research">
                                                 <span class="research-label">Research Interest</span>
-                                                <p class="research-text">{!! $faculty->research_interest ?? '—' !!}</p>
+                                                <p class="research-text">{!! clean($faculty->research_interest ?? '—') !!}</p>
 
                                             </div>
                                         </div>
@@ -128,7 +128,7 @@
                                     <!-- Biography -->
                                     <div class="tab-pane fade show active" id="bio" role="tabpanel">
                                         <div class="table-responsive editor-content">
-                                            <p>{!! $faculty->biography ?? '—' !!}</p>
+                                            <p>{!! clean($faculty->biography ?? '—') !!}</p>
                                         </div>
 
                                     </div>
@@ -136,26 +136,26 @@
                                     <!-- Research -->
                                     <div class="tab-pane fade" id="research" role="tabpanel">
 
-                                        <p>{!! $faculty->research_interest ?? '—' !!}</p>
+                                        <p>{!! clean($faculty->research_interest ?? '—') !!}</p>
                                     </div>
 
                                     <!-- Course -->
                                     <div class="tab-pane fade" id="course" role="tabpanel">
                                         <ul>
-                                            <li>{!! $faculty->courses ?? '—' !!}</li>
+                                            <li>{!! clean($faculty->courses ?? '—') !!}</li>
                                         </ul>
                                     </div>
 
                                     <!-- Projects -->
                                     <div class="tab-pane fade" id="projects" role="tabpanel">
 
-                                        <p>{!! $faculty->project ?? '—' !!}</p>
+                                        <p>{!! clean($faculty->project ?? '—') !!}</p>
                                     </div>
 
                                     <!-- Publications -->
                                     <div class="tab-pane fade" id="publications" role="tabpanel">
 
-                                        <p>{!! $faculty->publication ?? '—' !!}</p>
+                                        <p>{!! clean($faculty->publication ?? '—') !!}</p>
                                     </div>
 
                                 </div>

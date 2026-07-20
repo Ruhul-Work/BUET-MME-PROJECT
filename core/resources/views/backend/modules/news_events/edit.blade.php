@@ -144,7 +144,7 @@
                     <div class="col-md-6 mb-20">
                         <label class="form-label">description</label>
                         <textarea name="description" id="description" rows="6"
-                            class="form-control @error('description') is-invalid @enderror" placeholder="Full description...">{!! old('description', $news->description) !!}</textarea>
+                            class="form-control @error('description') is-invalid @enderror" placeholder="Full description...">{!! clean(old('description', $news->description)) !!}</textarea>
 
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>

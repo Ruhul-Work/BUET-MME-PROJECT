@@ -125,7 +125,7 @@
                     <div class="col-12">
                         <label class="form-label">Academic Information</label>
                         <textarea name="syllabus" id="syllabus" rows="6" class="form-control @error('syllabus') is-invalid @enderror"
-                            placeholder="Information...">{!! old('syllabus') !!}</textarea>
+                            placeholder="Information...">{!! clean(old('syllabus')) !!}</textarea>
 
                         @error('syllabus')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -136,7 +136,7 @@
                     <div class="col-12">
                         <label class="form-label">Academic Description</label>
                         <textarea name="pre_requisites" id="pre_requisites" rows="6"
-                            class="form-control @error('pre_requisites') is-invalid @enderror" placeholder="Description">{!! old('pre_requisites') !!}</textarea>
+                            class="form-control @error('pre_requisites') is-invalid @enderror" placeholder="Description">{!! clean(old('pre_requisites')) !!}</textarea>
 
                         @error('Pre-requisites')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -253,8 +253,8 @@
             const categorySelect = document.getElementById('category-select');
             const subcatSelect = document.getElementById('subcat-select');
 
-            const oldCategory = {!! json_encode(old('categories', $academic->categories ?? null)) !!};
-            const oldSubcat = {!! json_encode(old('sub_categories', $academic->sub_categories ?? null)) !!};
+            const oldCategory = {!! clean(json_encode(old('categories', $academic->categories ?? null))) !!};
+            const oldSubcat = {!! clean(json_encode(old('sub_categories', $academic->sub_categories ?? null))) !!};
 
             function resetSubcats() {
                 subcatSelect.innerHTML = '<option value="">Select Sub Category</option>';

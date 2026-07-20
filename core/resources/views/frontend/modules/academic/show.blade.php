@@ -339,7 +339,7 @@
                                     <div>
                                         <h5>Overview</h5>
                                         <p class="section-text">
-                                            {!! $academic->syllabus !!}
+                                            {!! clean($academic->syllabus) !!}
                                         </p>
                                     </div>
                                 @endif
@@ -347,7 +347,7 @@
                                 @if (!empty($academic->pre_requisites))
                                     <div>
                                         <p class="section-text">
-                                            {!! $academic->pre_requisites !!}
+                                            {!! clean($academic->pre_requisites) !!}
                                         </p>
                                     </div>
                                 @endif

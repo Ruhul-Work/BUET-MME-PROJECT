@@ -43,7 +43,7 @@
                             </p>
                         </div>
                         <h3 class="h3 mt-n2">About the event</h3>
-                        <p class="mb-30">{!! $event->description !!}</p>
+                        <p class="mb-30">{!! clean($event->description) !!}</p>
 
                     </div>
                 </div>

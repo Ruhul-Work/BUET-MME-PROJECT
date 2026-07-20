@@ -91,7 +91,7 @@
                     <div class="col-12">
                         <label class="form-label">Description</label>
                         <textarea name="description" id="description" rows="6"
-                            class="form-control @error('description') is-invalid @enderror" placeholder="Full description...">{!! old('description') !!}</textarea>
+                            class="form-control @error('description') is-invalid @enderror" placeholder="Full description...">{!! clean(old('description')) !!}</textarea>
 
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>

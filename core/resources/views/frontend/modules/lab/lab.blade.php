@@ -376,7 +376,7 @@
                                     <div>
                                         <h5>Overview</h5>
                                         <p class="section-text">
-                                            {!! $labs->description !!}
+                                            {!! clean($labs->description) !!}
                                         </p>
                                     </div>
                                 @endif
@@ -386,7 +386,7 @@
                                     <div>
                                         <h5>Equipment</h5>
                                         <p class="section-text">
-                                            {!! $labs->equipments !!}
+                                            {!! clean($labs->equipments) !!}
                                         </p>
                                     </div>
                                 @endif
@@ -397,7 +397,7 @@
                                         <i class="ri-shield-check-line"></i>
                                         <strong>Safety Protocols:</strong>
                                         <ul class="mt-2">
-                                            {!! $labs->safety_protocols !!}
+                                            {!! clean($labs->safety_protocols) !!}
                                         </ul>
                                     </div>
                                 @endif
@@ -406,7 +406,7 @@
                                 @if (!empty($labs->research_highlights))
                                     <p class="section-text">
                                         <strong>Research Highlights:</strong>
-                                        {!! $labs->research_highlights !!}
+                                        {!! clean($labs->research_highlights) !!}
                                     </p>
                                 @endif
 
@@ -417,7 +417,7 @@
                                         <strong>Laboratory Contact:</strong><br>
 
                                         <div class="table-responsive editor-content">
-                                            {!! $labs->contact !!}
+                                            {!! clean($labs->contact) !!}
                                         </div>
                                     </div>
                                 @endif

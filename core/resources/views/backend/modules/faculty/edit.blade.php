@@ -107,7 +107,7 @@
                     <div class="col-md-6 mb-20">
                         <label class="form-label">Biography</label>
                         <textarea name="biography" id="biography" rows="6" class="form-control @error('biography') is-invalid @enderror"
-                            placeholder="Full biography...">{!! old('biography', $faculty->biography) !!}</textarea>
+                            placeholder="Full biography...">{!! clean(old('biography', $faculty->biography)) !!}</textarea>
 
                         @error('biography')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -155,7 +155,7 @@
                         <label class="form-label">Research Interest</label>
 
                         <textarea name="research_interest" id="research_interest" rows="6"
-                            class="form-control @error('research_interest') is-invalid @enderror" placeholder="Research Interest...">{!! old('research_interest', $faculty->research_interest) !!}</textarea>
+                            class="form-control @error('research_interest') is-invalid @enderror" placeholder="Research Interest...">{!! clean(old('research_interest', $faculty->research_interest)) !!}</textarea>
 
                         @error('research_interest')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -168,7 +168,7 @@
                         <label class="form-label">Project</label>
 
                         <textarea name="project" id="project" rows="6" class="form-control @error('project') is-invalid @enderror"
-                            placeholder="Full project...">{!! old('project', $faculty->project) !!}</textarea>
+                            placeholder="Full project...">{!! clean(old('project', $faculty->project)) !!}</textarea>
 
                         @error('project')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -180,7 +180,7 @@
                         <label class="form-label">Publication</label>
 
                         <textarea name="publication" id="publication" rows="6"
-                            class="form-control @error('publication') is-invalid @enderror" placeholder="Full publication...">{!! old('publication', $faculty->publication) !!}</textarea>
+                            class="form-control @error('publication') is-invalid @enderror" placeholder="Full publication...">{!! clean(old('publication', $faculty->publication)) !!}</textarea>
 
                         @error('publication')
                             <div class="invalid-feedback">{{ $message }}</div>

@@ -514,7 +514,7 @@
                                                         <i class="fas fa-bell notice-icon"></i> {{ $notice->title }}
                                                     </h5>
                                                 </div>
-                                                <p class="mb-2 text-muted small">{!! \Illuminate\Support\Str::limit($notice->description, 160) !!}</p>
+                                                <p class="mb-2 text-muted small">{!! clean(\Illuminate\Support\Str::limit($notice->description, 160)) !!}</p>
                                                 <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">View Details <i
                                                         class="fas fa-arrow-right ms-1"></i></a>
                                             </div>
@@ -548,7 +548,7 @@
                                                             <i class="fas fa-bell notice-icon"></i> {{ $notice->title }}
                                                         </h5>
                                                     </div>
-                                                    <p class="mb-2 text-muted small">{!! \Illuminate\Support\Str::limit($notice->description, 160) !!}</p>
+                                                    <p class="mb-2 text-muted small">{!! clean(\Illuminate\Support\Str::limit($notice->description, 160)) !!}</p>
                                                     <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">View Details <i
                                                             class="fas fa-arrow-right ms-1"></i></a>
                                                 </div>
@@ -617,7 +617,7 @@
                                             @endif
                                         </div>
                                         <h4 class="resource-card-title">{{ $cat->title }}</h4>
-                                        <p class="resource-card-text">{!! \Illuminate\Support\Str::limit(strip_tags($cat->short_description ?? 'Explore ' . $cat->title . ' resources and academic details.'), 85) !!}</p>
+                                        <p class="resource-card-text">{!! clean(\Illuminate\Support\Str::limit(strip_tags($cat->short_description ?? 'Explore ' . $cat->title . ' resources and academic details.'), 85)) !!}</p>
                                     </div>
                                     @php
                                         // Custom URL mapping based on slug
@@ -1008,7 +1008,7 @@
                                         href="{{ route('news-events.details', Crypt::encrypt($event->id)) }}">{{ $event->title }}</a>
                                 </h3>
                                 <p class="box-text">
-                                    {!! Str::limit($event->description, 200) !!}
+                                    {!! clean(Str::limit($event->description, 200)) !!}
 
                                 </p>
                                 <div class="blog-meta">

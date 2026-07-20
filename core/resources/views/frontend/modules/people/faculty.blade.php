@@ -40,8 +40,7 @@
                                     <div class="col-xl-5">
                                         <div class="head-thumb">
                                             @if (!empty($headOfDept) && $headOfDept->image)
-                                                <img src="{{ asset($headOfDept->image) }}"
-                                                    alt="{{ $headOfDept->name }}">
+                                                <img src="{{ asset($headOfDept->image) }}" alt="{{ $headOfDept->name }}">
                                             @else
                                                 <img src="{{ asset('theme/frontend/assets/img/head/head.png') }}"
                                                     alt="Head">
@@ -101,7 +100,7 @@
                                                     <span class="detail-label">Email (Head):</span>
                                                     <span class="detail-value">
 
-                                                            <a href="mailto:headmme@mme.buet.ac.bd">headmme@mme.buet.ac.bd</a>
+                                                        <a href="mailto:headmme@mme.buet.ac.bd">headmme@mme.buet.ac.bd</a>
 
                                                     </span>
                                                 </li>
@@ -109,7 +108,7 @@
 
                                             <div class="hod-research">
                                                 <span class="research-label">Research Interest</span>
-                                                <p class="research-text">{!! $headOfDept->research_interest ?? '—' !!}</p>
+                                                <p class="research-text">{!! clean($headOfDept->research_interest ?? '—') !!}</p>
 
                                             </div>
                                         </div>
@@ -123,7 +122,7 @@
 
 
                         <style>
-                         
+
                         </style>
 
                     </div>
@@ -172,14 +171,16 @@
                             {{-- ALL tab pane --}}
                             <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="all-tab">
                                 <div class="row gy-30">
-                                    @if(!empty($headOfDept))
+                                    @if (!empty($headOfDept))
                                         <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
                                             <div class="professor-card wow fadeInLeft" data-wow-delay=".2s">
                                                 <div class="professor-img global-img position-relative">
                                                     <img src="{{ asset($headOfDept->image ?: ($headOfDept->photo ? 'storage/' . $headOfDept->photo : 'path/to/default-image.jpg')) }}"
                                                         alt="professor image">
-                                                    @if($headOfDept->on_leave)
-                                                        <span class="badge bg-danger rounded-0 position-absolute" style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On Leave</span>
+                                                    @if ($headOfDept->on_leave)
+                                                        <span class="badge bg-danger rounded-0 position-absolute"
+                                                            style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On
+                                                            Leave</span>
                                                     @endif
                                                 </div>
                                                 <div class="professor-content">
@@ -188,10 +189,13 @@
                                                             href="{{ route('people.faculty.details', Crypt::encrypt($headOfDept->id)) }}">{{ $headOfDept->name }}</a>
                                                     </h3>
                                                     <p class="box-text">
-                                                        {{ optional($headOfDept->designation)->designation_name ?? 'Head Of The Department' }}</p>
-                                                    <p class="box-text">Qualification: {{ $headOfDept->education ?? '-' }}</p>
+                                                        {{ optional($headOfDept->designation)->designation_name ?? 'Head Of The Department' }}
+                                                    </p>
+                                                    <p class="box-text">Qualification: {{ $headOfDept->education ?? '-' }}
+                                                    </p>
                                                     <div class="professor-details">
-                                                        <a href="mailto:{{ $headOfDept->email }}" class="professor-contact">
+                                                        <a href="mailto:{{ $headOfDept->email }}"
+                                                            class="professor-contact">
                                                             <i class="fa-solid fa-envelope"></i>
                                                             <span>{{ $headOfDept->email ?? '-' }}</span>
                                                         </a>
@@ -200,19 +204,32 @@
                                                             <span>{{ $headOfDept->phone ?? '-' }}</span>
                                                         </a>
                                                     </div>
-                                                    @if(!empty($headOfDept->facebook) || !empty($headOfDept->linkedin) || !empty($headOfDept->google_scholar) || !empty($headOfDept->researchgate))
+                                                    @if (
+                                                        !empty($headOfDept->facebook) ||
+                                                            !empty($headOfDept->linkedin) ||
+                                                            !empty($headOfDept->google_scholar) ||
+                                                            !empty($headOfDept->researchgate))
                                                         <div class="professor-social d-flex gap-2">
-                                                            @if(!empty($headOfDept->facebook))
-                                                                <a href="{{ $headOfDept->facebook }}" target="_blank" class="facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                                            @if (!empty($headOfDept->facebook))
+                                                                <a href="{{ $headOfDept->facebook }}" target="_blank"
+                                                                    class="facebook" title="Facebook"><i
+                                                                        class="fa-brands fa-facebook-f"></i></a>
                                                             @endif
-                                                            @if(!empty($headOfDept->linkedin))
-                                                                <a href="{{ $headOfDept->linkedin }}" target="_blank" class="linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                                            @if (!empty($headOfDept->linkedin))
+                                                                <a href="{{ $headOfDept->linkedin }}" target="_blank"
+                                                                    class="linkedin" title="LinkedIn"><i
+                                                                        class="fa-brands fa-linkedin-in"></i></a>
                                                             @endif
-                                                            @if(!empty($headOfDept->google_scholar))
-                                                                <a href="{{ $headOfDept->google_scholar }}" target="_blank" class="scholar" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+                                                            @if (!empty($headOfDept->google_scholar))
+                                                                <a href="{{ $headOfDept->google_scholar }}"
+                                                                    target="_blank" class="scholar"
+                                                                    title="Google Scholar"><i
+                                                                        class="fa-solid fa-graduation-cap"></i></a>
                                                             @endif
-                                                            @if(!empty($headOfDept->researchgate))
-                                                                <a href="{{ $headOfDept->researchgate }}" target="_blank" class="researchgate" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                                                            @if (!empty($headOfDept->researchgate))
+                                                                <a href="{{ $headOfDept->researchgate }}" target="_blank"
+                                                                    class="researchgate" title="ResearchGate"><i
+                                                                        class="fa-brands fa-researchgate"></i></a>
                                                             @endif
                                                         </div>
                                                     @endif
@@ -222,7 +239,7 @@
                                     @endif
 
                                     @foreach ($allFaculties as $faculty)
-                                        @if(!empty($headOfDept) && $headOfDept->id == $faculty->id)
+                                        @if (!empty($headOfDept) && $headOfDept->id == $faculty->id)
                                             @continue
                                         @endif
                                         <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
@@ -230,8 +247,10 @@
                                                 <div class="professor-img global-img position-relative">
                                                     <img src="{{ asset($faculty->image ?: 'path/to/default-image.jpg') }}"
                                                         alt="professor image">
-                                                    @if($faculty->on_leave)
-                                                        <span class="badge bg-danger rounded-0 position-absolute" style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On Leave</span>
+                                                    @if ($faculty->on_leave)
+                                                        <span class="badge bg-danger rounded-0 position-absolute"
+                                                            style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On
+                                                            Leave</span>
                                                     @endif
                                                 </div>
                                                 <div class="professor-content">
@@ -242,7 +261,8 @@
                                                     {{-- Use the relation's field (safe with optional()) --}}
                                                     <p class="box-text">
                                                         {{ optional($faculty->designation)->designation_name ?? '-' }}</p>
-                                                    <p class="box-text">Qualification: {{ $faculty->education ?? '-' }}</p>
+                                                    <p class="box-text">Qualification: {{ $faculty->education ?? '-' }}
+                                                    </p>
                                                     <div class="professor-details">
                                                         <a href="mailto:{{ $faculty->email }}" class="professor-contact">
                                                             <i class="fa-solid fa-envelope"></i>
@@ -253,19 +273,31 @@
                                                             <span>{{ $faculty->phone ?? '-' }}</span>
                                                         </a>
                                                     </div>
-                                                    @if(!empty($faculty->facebook) || !empty($faculty->linkedin) || !empty($faculty->google_scholar) || !empty($faculty->researchgate))
+                                                    @if (
+                                                        !empty($faculty->facebook) ||
+                                                            !empty($faculty->linkedin) ||
+                                                            !empty($faculty->google_scholar) ||
+                                                            !empty($faculty->researchgate))
                                                         <div class="professor-social d-flex gap-2">
-                                                            @if(!empty($faculty->facebook))
-                                                                <a href="{{ $faculty->facebook }}" target="_blank" class="facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                                            @if (!empty($faculty->facebook))
+                                                                <a href="{{ $faculty->facebook }}" target="_blank"
+                                                                    class="facebook" title="Facebook"><i
+                                                                        class="fa-brands fa-facebook-f"></i></a>
                                                             @endif
-                                                            @if(!empty($faculty->linkedin))
-                                                                <a href="{{ $faculty->linkedin }}" target="_blank" class="linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                                            @if (!empty($faculty->linkedin))
+                                                                <a href="{{ $faculty->linkedin }}" target="_blank"
+                                                                    class="linkedin" title="LinkedIn"><i
+                                                                        class="fa-brands fa-linkedin-in"></i></a>
                                                             @endif
-                                                            @if(!empty($faculty->google_scholar))
-                                                                <a href="{{ $faculty->google_scholar }}" target="_blank" class="scholar" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+                                                            @if (!empty($faculty->google_scholar))
+                                                                <a href="{{ $faculty->google_scholar }}" target="_blank"
+                                                                    class="scholar" title="Google Scholar"><i
+                                                                        class="fa-solid fa-graduation-cap"></i></a>
                                                             @endif
-                                                            @if(!empty($faculty->researchgate))
-                                                                <a href="{{ $faculty->researchgate }}" target="_blank" class="researchgate" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                                                            @if (!empty($faculty->researchgate))
+                                                                <a href="{{ $faculty->researchgate }}" target="_blank"
+                                                                    class="researchgate" title="ResearchGate"><i
+                                                                        class="fa-brands fa-researchgate"></i></a>
                                                             @endif
                                                         </div>
                                                     @endif
@@ -286,14 +318,19 @@
                                 <div class="tab-pane fade" id="{{ $paneId }}" role="tabpanel"
                                     aria-labelledby="{{ $tabBtnId }}">
                                     <div class="row gy-30">
-                                        @if(!empty($headOfDept) && (strtolower(trim($designation->designation_name)) === 'professor' || (isset($headOfDept->designation_id) && $headOfDept->designation_id == $designation->id)))
+                                        @if (
+                                            !empty($headOfDept) &&
+                                                (strtolower(trim($designation->designation_name)) === 'professor' ||
+                                                    (isset($headOfDept->designation_id) && $headOfDept->designation_id == $designation->id)))
                                             <div class="col-xl-4">
                                                 <div class="professor-card wow fadeInLeft" data-wow-delay=".2s">
                                                     <div class="professor-img global-img position-relative">
                                                         <img src="{{ asset($headOfDept->image ?: ($headOfDept->photo ? 'storage/' . $headOfDept->photo : 'path/to/default-image.jpg')) }}"
                                                             alt="{{ $headOfDept->name }}">
-                                                        @if($headOfDept->on_leave)
-                                                            <span class="badge bg-danger rounded-0 position-absolute" style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On Leave</span>
+                                                        @if ($headOfDept->on_leave)
+                                                            <span class="badge bg-danger rounded-0 position-absolute"
+                                                                style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On
+                                                                Leave</span>
                                                         @endif
                                                     </div>
                                                     <div class="professor-content">
@@ -320,19 +357,33 @@
                                                                 <span>{{ $headOfDept->phone ?? '-' }}</span>
                                                             </a>
                                                         </div>
-                                                        @if(!empty($headOfDept->facebook) || !empty($headOfDept->linkedin) || !empty($headOfDept->google_scholar) || !empty($headOfDept->researchgate))
+                                                        @if (
+                                                            !empty($headOfDept->facebook) ||
+                                                                !empty($headOfDept->linkedin) ||
+                                                                !empty($headOfDept->google_scholar) ||
+                                                                !empty($headOfDept->researchgate))
                                                             <div class="professor-social d-flex gap-2">
-                                                                @if(!empty($headOfDept->facebook))
-                                                                    <a href="{{ $headOfDept->facebook }}" target="_blank" class="facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                                                @if (!empty($headOfDept->facebook))
+                                                                    <a href="{{ $headOfDept->facebook }}" target="_blank"
+                                                                        class="facebook" title="Facebook"><i
+                                                                            class="fa-brands fa-facebook-f"></i></a>
                                                                 @endif
-                                                                @if(!empty($headOfDept->linkedin))
-                                                                    <a href="{{ $headOfDept->linkedin }}" target="_blank" class="linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                                                @if (!empty($headOfDept->linkedin))
+                                                                    <a href="{{ $headOfDept->linkedin }}" target="_blank"
+                                                                        class="linkedin" title="LinkedIn"><i
+                                                                            class="fa-brands fa-linkedin-in"></i></a>
                                                                 @endif
-                                                                @if(!empty($headOfDept->google_scholar))
-                                                                    <a href="{{ $headOfDept->google_scholar }}" target="_blank" class="scholar" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+                                                                @if (!empty($headOfDept->google_scholar))
+                                                                    <a href="{{ $headOfDept->google_scholar }}"
+                                                                        target="_blank" class="scholar"
+                                                                        title="Google Scholar"><i
+                                                                            class="fa-solid fa-graduation-cap"></i></a>
                                                                 @endif
-                                                                @if(!empty($headOfDept->researchgate))
-                                                                    <a href="{{ $headOfDept->researchgate }}" target="_blank" class="researchgate" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                                                                @if (!empty($headOfDept->researchgate))
+                                                                    <a href="{{ $headOfDept->researchgate }}"
+                                                                        target="_blank" class="researchgate"
+                                                                        title="ResearchGate"><i
+                                                                            class="fa-brands fa-researchgate"></i></a>
                                                                 @endif
                                                             </div>
                                                         @endif
@@ -342,7 +393,7 @@
                                         @endif
 
                                         @forelse ($designation->faculties as $faculty)
-                                            @if(!empty($headOfDept) && $headOfDept->id == $faculty->id)
+                                            @if (!empty($headOfDept) && $headOfDept->id == $faculty->id)
                                                 @continue
                                             @endif
                                             <div class="col-xl-4">
@@ -350,8 +401,10 @@
                                                     <div class="professor-img global-img position-relative">
                                                         <img src="{{ asset($faculty->image ?: 'path/to/default-image.jpg') }}"
                                                             alt="{{ $faculty->name }}">
-                                                        @if($faculty->on_leave)
-                                                            <span class="badge bg-danger rounded-0 position-absolute" style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On Leave</span>
+                                                        @if ($faculty->on_leave)
+                                                            <span class="badge bg-danger rounded-0 position-absolute"
+                                                                style="top: 10px; right: 10px; z-index: 99; padding: 5px 10px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">On
+                                                                Leave</span>
                                                         @endif
                                                     </div>
                                                     <div class="professor-content">
@@ -378,19 +431,33 @@
                                                                 <span>{{ $faculty->phone ?? '-' }}</span>
                                                             </a>
                                                         </div>
-                                                        @if(!empty($faculty->facebook) || !empty($faculty->linkedin) || !empty($faculty->google_scholar) || !empty($faculty->researchgate))
+                                                        @if (
+                                                            !empty($faculty->facebook) ||
+                                                                !empty($faculty->linkedin) ||
+                                                                !empty($faculty->google_scholar) ||
+                                                                !empty($faculty->researchgate))
                                                             <div class="professor-social d-flex gap-2">
-                                                                @if(!empty($faculty->facebook))
-                                                                    <a href="{{ $faculty->facebook }}" target="_blank" class="facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                                                @if (!empty($faculty->facebook))
+                                                                    <a href="{{ $faculty->facebook }}" target="_blank"
+                                                                        class="facebook" title="Facebook"><i
+                                                                            class="fa-brands fa-facebook-f"></i></a>
                                                                 @endif
-                                                                @if(!empty($faculty->linkedin))
-                                                                    <a href="{{ $faculty->linkedin }}" target="_blank" class="linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                                                @if (!empty($faculty->linkedin))
+                                                                    <a href="{{ $faculty->linkedin }}" target="_blank"
+                                                                        class="linkedin" title="LinkedIn"><i
+                                                                            class="fa-brands fa-linkedin-in"></i></a>
                                                                 @endif
-                                                                @if(!empty($faculty->google_scholar))
-                                                                    <a href="{{ $faculty->google_scholar }}" target="_blank" class="scholar" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+                                                                @if (!empty($faculty->google_scholar))
+                                                                    <a href="{{ $faculty->google_scholar }}"
+                                                                        target="_blank" class="scholar"
+                                                                        title="Google Scholar"><i
+                                                                            class="fa-solid fa-graduation-cap"></i></a>
                                                                 @endif
-                                                                @if(!empty($faculty->researchgate))
-                                                                    <a href="{{ $faculty->researchgate }}" target="_blank" class="researchgate" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                                                                @if (!empty($faculty->researchgate))
+                                                                    <a href="{{ $faculty->researchgate }}"
+                                                                        target="_blank" class="researchgate"
+                                                                        title="ResearchGate"><i
+                                                                            class="fa-brands fa-researchgate"></i></a>
                                                                 @endif
                                                             </div>
                                                         @endif
@@ -398,7 +465,9 @@
                                                 </div>
                                             </div>
                                         @empty
-                                            @if(empty($headOfDept) || (strtolower(trim($designation->designation_name)) !== 'professor' && (!isset($headOfDept->designation_id) || $headOfDept->designation_id != $designation->id)))
+                                            @if (empty($headOfDept) ||
+                                                    (strtolower(trim($designation->designation_name)) !== 'professor' &&
+                                                        (!isset($headOfDept->designation_id) || $headOfDept->designation_id != $designation->id)))
                                                 <div class="col-12">
                                                     <p class="text-muted">No faculty found for this designation.</p>
                                                 </div>
@@ -423,7 +492,8 @@
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
                                 <li>
-                                    <a class="{{ request()->routeIs('people.role') ? 'active' : '' }}" href="{{ route('people.role') }}"> Roles and Responsibilities</a>
+                                    <a class="{{ request()->routeIs('people.role') ? 'active' : '' }}"
+                                        href="{{ route('people.role') }}"> Roles and Responsibilities</a>
                                     <span><i class="ri-arrow-right-double-line"></i></span>
                                 </li>
                                 <li>
@@ -442,18 +512,18 @@
 
 
                         <!-- <div class="widget widget_banner  "
-                            data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
-                            data-opacity="8">
-                            <div class="widget-banner text-center">
-                                <h3 class="title">Need Help? We Are Here <br>To Help You</h3>
-                                <div class="logo">
-                                    <img src="{{ asset('theme/frontend/assets/img/logo/mme-logo.png') }}" alt="logo">
+                                data-bg-src="{{ asset('theme/frontend/assets/img/about/mme.jpg') }}" data-overlay="title"
+                                data-opacity="8">
+                                <div class="widget-banner text-center">
+                                    <h3 class="title">Need Help? We Are Here <br>To Help You</h3>
+                                    <div class="logo">
+                                        <img src="{{ asset('theme/frontend/assets/img/logo/mme-logo.png') }}" alt="logo">
+                                    </div>
+                                    <h4 class="subtitle">You Get Online support</h4>
+                                    <a class="link" href="tel:+880255666000">+880 25566 6000</a>
+                                    <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
                                 </div>
-                                <h4 class="subtitle">You Get Online support</h4>
-                                <a class="link" href="tel:+880255666000">+880 25566 6000</a>
-                                <a href="contact.html" class="th-btn btn-lg white-hover">Get A Quote</a>
-                            </div>
-                        </div> -->
+                            </div> -->
                     </aside>
                 </div>
             </div>

@@ -342,7 +342,7 @@
                                     <div>
                                         <h5>Overview</h5>
                                         <p class="section-text">
-                                            {!! $category->description !!}
+                                            {!! clean($category->description) !!}
                                         </p>
                                     </div>
                                 @endif

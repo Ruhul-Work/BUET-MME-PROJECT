@@ -333,7 +333,7 @@
                                     <div>
                                         <h5>Introduction</h5>
                                         <p class="section-text">
-                                            {!! $industry->introduction !!}
+                                            {!! clean($industry->introduction) !!}
                                         </p>
                                     </div>
                                 @endif
@@ -341,7 +341,7 @@
                                 @if (!empty($industry->description))
                                     <div>
                                         <p class="section-text">
-                                            {!! $industry->description !!}
+                                            {!! clean($industry->description) !!}
                                         </p>
                                     </div>
                                 @endif
@@ -350,7 +350,7 @@
                                 @if (!empty($industry->contact))
                                     <div>
                                         <p class="section-text">
-                                            {!! $industry->contact !!}
+                                            {!! clean($industry->contact) !!}
                                         </p>
                                     </div>
                                 @endif

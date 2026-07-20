@@ -61,7 +61,7 @@
 
                             {{-- Notice Content --}}
                             <article class="notice-body-corporate mb-5 pt-3">
-                                {!! $notice->description !!}
+                                {!! clean($notice->description) !!}
                             </article>
 
                             {{-- Attachment Footer --}}

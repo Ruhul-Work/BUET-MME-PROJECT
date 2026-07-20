@@ -52,7 +52,7 @@
                                                 </h5>
                                             </div>
                                             <!-- <p class="mb-2 text-muted small">
-                                                {!! \Illuminate\Support\Str::limit($notice->description, 160) !!}
+                                                {!! clean(\Illuminate\Support\Str::limit($notice->description, 160)) !!}
                                             </p> -->
                                             <a href="{{ route('notice-board.details', Crypt::encrypt($notice->id)) }}" class="notice-link">
                                                 View Details <i class="fas fa-arrow-right ms-1"></i>

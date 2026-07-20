@@ -41,7 +41,7 @@
                         <section class="research-block card-style">
                             <h2 class="block-title">Overview</h2>
                             <div class="block-content">
-                                {!! $research_page->description !!}
+                                {!! clean($research_page->description) !!}
                             </div>
                         </section>
                     </article>
